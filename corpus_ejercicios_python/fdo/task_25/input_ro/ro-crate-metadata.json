@@ -1,0 +1,86 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Compute the Pearson correlation matrix of all columns. Output it with a 'feature' column (the row labels) plus one column per feature.",
+            "hasPart": [
+                {
+                    "@id": "wine_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C5PC7J",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "chemistry",
+                "correlation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 25 (INPUT) - correlation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Wine (UCI)\", \"method\": \"pearson\"}",
+            "name": "chemistry / correlation",
+            "url": "https://doi.org/10.24432/C5PC7J"
+        },
+        {
+            "@id": "wine_input.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 4,
+            "columnNames": [
+                "alcohol",
+                "malic_acid",
+                "ash",
+                "magnesium"
+            ],
+            "contentSize": 907,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "wine_input.csv",
+            "numericColumns": [
+                "alcohol",
+                "malic_acid",
+                "ash",
+                "magnesium"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "alcohol",
+                "malic_acid",
+                "ash",
+                "magnesium"
+            ]
+        }
+    ]
+}

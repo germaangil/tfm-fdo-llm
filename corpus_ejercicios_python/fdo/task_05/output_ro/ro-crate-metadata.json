@@ -1,0 +1,112 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "Aggregate country-level GDP statistics up to their continent (the 'region' column), summing 'gdp_value' for each region.",
+            "hasPart": [
+                {
+                    "@id": "gdp_continentes_real.csv"
+                }
+            ],
+            "identifier": "https://data.worldbank.org/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "macroeconomics",
+                "spatial_aggregation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 5 (OUTPUT) - spatial_aggregation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"metric\": \"GDP_by_continent\", \"region_source\": \"country_converter ISO3->continent (Stadler 2017, JOSS)\"}",
+            "name": "macroeconomics / spatial_aggregation",
+            "url": "https://data.worldbank.org/"
+        },
+        {
+            "@id": "gdp_continentes_real.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "region"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "region",
+                "gdp_value"
+            ],
+            "contentSize": 144,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "gdp_continentes_real.csv",
+            "numericColumns": [
+                "gdp_value"
+            ],
+            "rowCount": 5,
+            "variableMeasured": [
+                "region",
+                "gdp_value"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-gdp_regiones_raw.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "gdp_regiones_raw.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Aggregate country-level GDP statistics up to their continent (the 'region' column), summing 'gdp_value' for each region.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-gdp_regiones_raw.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "gdp_continentes_real.csv"
+                }
+            ]
+        }
+    ]
+}

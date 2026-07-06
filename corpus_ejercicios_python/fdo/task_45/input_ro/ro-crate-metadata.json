@@ -1,0 +1,84 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Add a column 'log_pop' equal to the base-10 logarithm (log10) of the 'pop' column. Keep all original columns.",
+            "hasPart": [
+                {
+                    "@id": "gapminder_input.csv"
+                }
+            ],
+            "identifier": "https://www.gapminder.org/data/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "economics",
+                "log_transform"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 45 (INPUT) - log_transform"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"transform\": \"log10\"}",
+            "name": "economics / log_transform",
+            "url": "https://www.gapminder.org/data/"
+        },
+        {
+            "@id": "gapminder_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "country"
+            ],
+            "columnCount": 3,
+            "columnNames": [
+                "country",
+                "year",
+                "pop"
+            ],
+            "contentSize": 572,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "gapminder_input.csv",
+            "numericColumns": [
+                "year",
+                "pop"
+            ],
+            "rowCount": 25,
+            "variableMeasured": [
+                "country",
+                "year",
+                "pop"
+            ]
+        }
+    ]
+}

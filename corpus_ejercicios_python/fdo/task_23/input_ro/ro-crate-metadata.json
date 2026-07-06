@@ -1,0 +1,86 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Add a column 'target_minmax' with the min-max normalization of the 'target' column: (x - min) / (max - min), using the min and max of that column.",
+            "hasPart": [
+                {
+                    "@id": "diabetes_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1214/009053604000000067",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "health",
+                "normalization"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 23 (INPUT) - normalization"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Diabetes (Efron et al. 2004, scikit-learn)\", \"op\": \"minmax\"}",
+            "name": "health / normalization",
+            "url": "https://doi.org/10.1214/009053604000000067"
+        },
+        {
+            "@id": "diabetes_input.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 4,
+            "columnNames": [
+                "age",
+                "bmi",
+                "bp",
+                "target"
+            ],
+            "contentSize": 1398,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "diabetes_input.csv",
+            "numericColumns": [
+                "age",
+                "bmi",
+                "bp",
+                "target"
+            ],
+            "rowCount": 20,
+            "variableMeasured": [
+                "age",
+                "bmi",
+                "bp",
+                "target"
+            ]
+        }
+    ]
+}

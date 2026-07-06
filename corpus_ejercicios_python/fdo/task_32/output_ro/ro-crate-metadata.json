@@ -1,0 +1,115 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Build a pivot table with the mean of 'tip', using 'day' as rows and 'time' as columns. Reset the index so 'day' is a column.",
+            "hasPart": [
+                {
+                    "@id": "tips_pivot.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1201/b19708",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "hospitality",
+                "pivot_table"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 32 (OUTPUT) - pivot_table"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"agg\": \"mean\"}",
+            "name": "hospitality / pivot_table",
+            "url": "https://doi.org/10.1201/b19708"
+        },
+        {
+            "@id": "tips_pivot.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "day"
+            ],
+            "columnCount": 3,
+            "columnNames": [
+                "day",
+                "Dinner",
+                "Lunch"
+            ],
+            "contentSize": 118,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": true,
+            "name": "tips_pivot.csv",
+            "numericColumns": [
+                "Dinner",
+                "Lunch"
+            ],
+            "rowCount": 4,
+            "variableMeasured": [
+                "day",
+                "Dinner",
+                "Lunch"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-tips_pivot_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "tips_pivot_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Build a pivot table with the mean of 'tip', using 'day' as rows and 'time' as columns. Reset the index so 'day' is a column.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-tips_pivot_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "tips_pivot.csv"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Keep only the rows whose 'species' column equals 'setosa'.",
+            "hasPart": [
+                {
+                    "@id": "iris_setosa.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C56C76",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "biology",
+                "filtering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 19 (OUTPUT) - filtering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"filter_value\": \"setosa\"}",
+            "name": "biology / filtering",
+            "url": "https://doi.org/10.24432/C56C76"
+        },
+        {
+            "@id": "iris_setosa.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "species"
+            ],
+            "columnCount": 5,
+            "columnNames": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width",
+                "species"
+            ],
+            "contentSize": 371,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "iris_setosa.csv",
+            "numericColumns": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width"
+            ],
+            "rowCount": 13,
+            "variableMeasured": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width",
+                "species"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-iris_filter_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "iris_filter_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Keep only the rows whose 'species' column equals 'setosa'.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-iris_filter_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "iris_setosa.csv"
+                }
+            ]
+        }
+    ]
+}

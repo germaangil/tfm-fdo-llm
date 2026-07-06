@@ -1,0 +1,96 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Build a pivot table with the mean of 'tip', using 'day' as rows and 'time' as columns. Reset the index so 'day' is a column.",
+            "hasPart": [
+                {
+                    "@id": "tips_pivot_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1201/b19708",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "hospitality",
+                "pivot_table"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 32 (INPUT) - pivot_table"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"agg\": \"mean\"}",
+            "name": "hospitality / pivot_table",
+            "url": "https://doi.org/10.1201/b19708"
+        },
+        {
+            "@id": "tips_pivot_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "sex",
+                "smoker",
+                "day",
+                "time"
+            ],
+            "columnCount": 7,
+            "columnNames": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ],
+            "contentSize": 2046,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "tips_pivot_input.csv",
+            "numericColumns": [
+                "total_bill",
+                "tip",
+                "size"
+            ],
+            "rowCount": 60,
+            "variableMeasured": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ]
+        }
+    ]
+}

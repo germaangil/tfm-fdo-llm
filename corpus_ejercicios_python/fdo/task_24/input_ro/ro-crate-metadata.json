@@ -1,0 +1,83 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "For each column compute its mean, standard deviation (sample, ddof=1), minimum and maximum. Output one row per input column with columns: column, mean, std, min, max.",
+            "hasPart": [
+                {
+                    "@id": "bcancer_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C5DW2B",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "health",
+                "descriptive_stats"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 24 (INPUT) - descriptive_stats"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Breast Cancer Wisconsin (UCI)\"}",
+            "name": "health / descriptive_stats",
+            "url": "https://doi.org/10.24432/C5DW2B"
+        },
+        {
+            "@id": "bcancer_input.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 3,
+            "columnNames": [
+                "mean radius",
+                "mean texture",
+                "mean area"
+            ],
+            "contentSize": 600,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "bcancer_input.csv",
+            "numericColumns": [
+                "mean radius",
+                "mean texture",
+                "mean area"
+            ],
+            "rowCount": 30,
+            "variableMeasured": [
+                "mean radius",
+                "mean texture",
+                "mean area"
+            ]
+        }
+    ]
+}

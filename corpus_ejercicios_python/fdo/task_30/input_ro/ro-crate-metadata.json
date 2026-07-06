@@ -1,0 +1,96 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Group by 'day' and compute the mean of the 'tip' column per day. Output columns: day, tip.",
+            "hasPart": [
+                {
+                    "@id": "tips_agg_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1201/b19708",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "hospitality",
+                "aggregation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 30 (INPUT) - aggregation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Tips (Bryant & Smith 1995)\"}",
+            "name": "hospitality / aggregation",
+            "url": "https://doi.org/10.1201/b19708"
+        },
+        {
+            "@id": "tips_agg_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "sex",
+                "smoker",
+                "day",
+                "time"
+            ],
+            "columnCount": 7,
+            "columnNames": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ],
+            "contentSize": 1381,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "tips_agg_input.csv",
+            "numericColumns": [
+                "total_bill",
+                "tip",
+                "size"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ]
+        }
+    ]
+}

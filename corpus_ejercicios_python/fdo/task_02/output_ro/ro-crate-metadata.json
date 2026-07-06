@@ -1,0 +1,131 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:37+00:00",
+            "description": "Load the ESRI Shapefile containing official world country boundaries and export it into a standard GeoJSON file.",
+            "hasPart": [
+                {
+                    "@id": "world_countries.geojson"
+                }
+            ],
+            "identifier": "https://github.com/johan/world.geo.json",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "geospatial_vector",
+                "format_conversion"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 2 (OUTPUT) - format_conversion"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"crs\": \"EPSG:4326\"}",
+            "name": "geospatial_vector / format_conversion",
+            "url": "https://github.com/johan/world.geo.json"
+        },
+        {
+            "@id": "world_countries.geojson",
+            "@type": "File",
+            "contentSize": 6664,
+            "encodingFormat": "application/geo+json",
+            "name": "world_countries.geojson"
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-world_countries.shp",
+            "@type": "File",
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.shp"
+        },
+        {
+            "@id": "#input-world_countries.shx",
+            "@type": "File",
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.shx"
+        },
+        {
+            "@id": "#input-world_countries.dbf",
+            "@type": "File",
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.dbf"
+        },
+        {
+            "@id": "#input-world_countries.prj",
+            "@type": "File",
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.prj"
+        },
+        {
+            "@id": "#input-world_countries.cpg",
+            "@type": "File",
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.cpg"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Load the ESRI Shapefile containing official world country boundaries and export it into a standard GeoJSON file.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-world_countries.shp"
+                },
+                {
+                    "@id": "#input-world_countries.shx"
+                },
+                {
+                    "@id": "#input-world_countries.dbf"
+                },
+                {
+                    "@id": "#input-world_countries.prj"
+                },
+                {
+                    "@id": "#input-world_countries.cpg"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "world_countries.geojson"
+                }
+            ]
+        }
+    ]
+}

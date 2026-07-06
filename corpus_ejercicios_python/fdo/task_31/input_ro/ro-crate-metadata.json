@@ -1,0 +1,96 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Add a column 'tip_pct' equal to 'tip' divided by 'total_bill'. Keep all original columns.",
+            "hasPart": [
+                {
+                    "@id": "tips_ratio_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1201/b19708",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "hospitality",
+                "feature_engineering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 31 (INPUT) - feature_engineering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"op\": \"ratio\"}",
+            "name": "hospitality / feature_engineering",
+            "url": "https://doi.org/10.1201/b19708"
+        },
+        {
+            "@id": "tips_ratio_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "sex",
+                "smoker",
+                "day",
+                "time"
+            ],
+            "columnCount": 7,
+            "columnNames": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ],
+            "contentSize": 706,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "tips_ratio_input.csv",
+            "numericColumns": [
+                "total_bill",
+                "tip",
+                "size"
+            ],
+            "rowCount": 20,
+            "variableMeasured": [
+                "total_bill",
+                "tip",
+                "sex",
+                "smoker",
+                "day",
+                "time",
+                "size"
+            ]
+        }
+    ]
+}

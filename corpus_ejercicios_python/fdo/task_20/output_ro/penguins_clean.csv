@@ -1,0 +1,14 @@
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex
+Chinstrap,Dream,49.7,18.6,195.0,3600.0,MALE
+Chinstrap,Dream,51.4,19.0,201.0,3950.0,MALE
+Adelie,Torgersen,34.6,21.1,198.0,4400.0,MALE
+Chinstrap,Dream,49.8,17.3,198.0,3675.0,FEMALE
+Gentoo,Biscoe,50.7,15.0,223.0,5550.0,MALE
+Adelie,Dream,39.5,16.7,178.0,3250.0,FEMALE
+Gentoo,Biscoe,43.3,14.0,208.0,4575.0,FEMALE
+Adelie,Torgersen,42.1,19.1,195.0,4000.0,MALE
+Gentoo,Biscoe,44.9,13.8,212.0,4750.0,FEMALE
+Chinstrap,Dream,49.6,18.2,193.0,3775.0,MALE
+Adelie,Torgersen,42.9,17.6,196.0,4700.0,MALE
+Gentoo,Biscoe,46.9,14.6,222.0,4875.0,FEMALE
+Adelie,Biscoe,41.1,18.2,192.0,4050.0,MALE

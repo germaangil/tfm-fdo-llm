@@ -1,0 +1,117 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Build a cross-tabulation (counts) of 'survived' (rows) by 'class' (columns). Reset the index so 'survived' is a column.",
+            "hasPart": [
+                {
+                    "@id": "titanic_crosstab.csv"
+                }
+            ],
+            "identifier": "https://www.encyclopedia-titanica.org/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "demographics",
+                "crosstab"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 36 (OUTPUT) - crosstab"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Titanic\"}",
+            "name": "demographics / crosstab",
+            "url": "https://www.encyclopedia-titanica.org/"
+        },
+        {
+            "@id": "titanic_crosstab.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 4,
+            "columnNames": [
+                "survived",
+                "First",
+                "Second",
+                "Third"
+            ],
+            "contentSize": 50,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "titanic_crosstab.csv",
+            "numericColumns": [
+                "survived",
+                "First",
+                "Second",
+                "Third"
+            ],
+            "rowCount": 2,
+            "variableMeasured": [
+                "survived",
+                "First",
+                "Second",
+                "Third"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-titanic_ct_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "titanic_ct_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Build a cross-tabulation (counts) of 'survived' (rows) by 'class' (columns). Reset the index so 'survived' is a column.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-titanic_ct_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "titanic_crosstab.csv"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:42+00:00",
+            "description": "Read the CSV and write it out as an Excel .xlsx file preserving columns and dtypes, without the index.",
+            "hasPart": [
+                {
+                    "@id": "gdp_output.xlsx"
+                }
+            ],
+            "identifier": "https://data.worldbank.org/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "data_engineering",
+                "format_conversion"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 49 (OUTPUT) - format_conversion"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"target\": \"xlsx\"}",
+            "name": "data_engineering / format_conversion",
+            "url": "https://data.worldbank.org/"
+        },
+        {
+            "@id": "gdp_output.xlsx",
+            "@type": "File",
+            "contentSize": 5177,
+            "encodingFormat": "application/octet-stream",
+            "name": "gdp_output.xlsx"
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-gdp_excel_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "gdp_excel_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Read the CSV and write it out as an Excel .xlsx file preserving columns and dtypes, without the index.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-gdp_excel_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "gdp_output.xlsx"
+                }
+            ]
+        }
+    ]
+}

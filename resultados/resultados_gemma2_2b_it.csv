@@ -1,0 +1,342 @@
+model,task_id,domain,category,prompt_type,data_type,verdict,success,error
+gemma2_2b_it,0,climatology,format_conversion,base,DO,exec_error,0,"/tmp/tmp_plhhiuf/_gen.py:18: SerializationWarning: saving variable None with floating point data as an integer dtype without any _FillValue to use for NaNs
+  ds_zarr = ds.to_zarr()
+/usr/local/lib/pyth"
+gemma2_2b_it,0,climatology,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp4q0tm3v4/_gen.py"", line 25, in <module>
+    convert_nc_to_zarr('noaa_air_grid.nc', 'noaa_air_cube.zarr')
+  File ""/tmp/tmp4q0tm3v4/_gen.py"", line 19, "
+gemma2_2b_it,0,climatology,format_conversion,detailed,DO,success,1,
+gemma2_2b_it,0,climatology,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmplcewqmux/_gen.py"", line 11, in <module>
+    noaa_air_cube.create_dataset(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Group' object has no attr"
+gemma2_2b_it,1,geospatial,format_conversion,base,DO,success,1,
+gemma2_2b_it,1,geospatial,format_conversion,base,FDO,success,1,
+gemma2_2b_it,1,geospatial,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpdfk29ro8/_gen.py"", line 13, in <module>
+    height=noaa_raster.shape[0], 
+           ^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-package"
+gemma2_2b_it,1,geospatial,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpkcygdjlk/_gen.py"", line 21, in <module>
+    transform=Affine(
+              ^^^^^^^
+TypeError: Affine.__new__() missing 5 required positional argumen"
+gemma2_2b_it,2,geospatial_vector,format_conversion,base,DO,success,1,
+gemma2_2b_it,2,geospatial_vector,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpf5ufopgn/_gen.py"", line 21, in <module>
+    convert_shapefile_to_geojson(input_file, output_file)
+  File ""/tmp/tmpf5ufopgn/_gen.py"", line 16, in conv"
+gemma2_2b_it,2,geospatial_vector,format_conversion,detailed,DO,success,1,
+gemma2_2b_it,2,geospatial_vector,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmptnw71hzi/_gen.py"", line 9, in <module>
+    world_countries_geojson = world_countries.to_json(orient='records')
+                              ^^^^^^^^"
+gemma2_2b_it,3,climatology,temporal_aggregation,base,DO,exec_error,0,"/tmp/tmpvp_kwfp9/_gen.py:6: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  df = df.resample('M').sum()
+Traceback (most recent call last):
+  File """
+gemma2_2b_it,3,climatology,temporal_aggregation,base,FDO,exec_error,0,"/tmp/tmpswch4hv0/_gen.py:7: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  df_monthly = df.groupby(pd.Grouper(key='date', freq='M')).mean()
+Traceb"
+gemma2_2b_it,3,climatology,temporal_aggregation,detailed,DO,wrong_output,0,
+gemma2_2b_it,3,climatology,temporal_aggregation,detailed,FDO,wrong_output,0,
+gemma2_2b_it,4,climatology,temporal_aggregation,base,DO,exec_error,0,"/tmp/tmpscejyfje/_gen.py:6: FutureWarning: 'Y' is deprecated and will be removed in a future version, please use 'YE' instead.
+  df = df.resample('Y').mean()
+Traceback (most recent call last):
+  File "
+gemma2_2b_it,4,climatology,temporal_aggregation,base,FDO,success,1,
+gemma2_2b_it,4,climatology,temporal_aggregation,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpgb84nmca/_gen.py"", line 8, in <module>
+    df_anual = df_mensual.groupby('year')['temperature'].mean()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Fi"
+gemma2_2b_it,4,climatology,temporal_aggregation,detailed,FDO,wrong_output,0,
+gemma2_2b_it,5,macroeconomics,spatial_aggregation,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpxjlv2oem/_gen.py"", line 9, in <module>
+    transform_data('gdp_regiones_raw.csv', 'gdp_continentes_real.csv')
+  File ""/tmp/tmpxjlv2oem/_gen.py"", line"
+gemma2_2b_it,5,macroeconomics,spatial_aggregation,base,FDO,success,1,
+gemma2_2b_it,5,macroeconomics,spatial_aggregation,detailed,DO,success,1,
+gemma2_2b_it,5,macroeconomics,spatial_aggregation,detailed,FDO,success,1,
+gemma2_2b_it,6,macroeconomics,spatial_aggregation,base,DO,wrong_output,0,
+gemma2_2b_it,6,macroeconomics,spatial_aggregation,base,FDO,wrong_output,0,
+gemma2_2b_it,6,macroeconomics,spatial_aggregation,detailed,DO,success,1,
+gemma2_2b_it,6,macroeconomics,spatial_aggregation,detailed,FDO,wrong_output,0,
+gemma2_2b_it,7,climatology,unit_conversion,base,DO,wrong_output,0,
+gemma2_2b_it,7,climatology,unit_conversion,base,FDO,wrong_output,0,
+gemma2_2b_it,7,climatology,unit_conversion,detailed,DO,wrong_output,0,
+gemma2_2b_it,7,climatology,unit_conversion,detailed,FDO,wrong_output,0,
+gemma2_2b_it,8,climatology,interpolation,base,DO,success,1,
+gemma2_2b_it,8,climatology,interpolation,base,FDO,success,1,
+gemma2_2b_it,8,climatology,interpolation,detailed,DO,success,1,
+gemma2_2b_it,8,climatology,interpolation,detailed,FDO,success,1,
+gemma2_2b_it,9,macroeconomics,dataset_union,base,DO,success,1,
+gemma2_2b_it,9,macroeconomics,dataset_union,base,FDO,success,1,
+gemma2_2b_it,9,macroeconomics,dataset_union,detailed,DO,success,1,
+gemma2_2b_it,9,macroeconomics,dataset_union,detailed,FDO,success,1,
+gemma2_2b_it,10,macroeconomics,filtering,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmplhov50jz/_gen.py"", line 4, in <module>
+    input_files = [f for f in os.listdir('.') if f.endswith('.csv')]
+                              ^^
+NameErro"
+gemma2_2b_it,10,macroeconomics,filtering,base,FDO,success,1,
+gemma2_2b_it,10,macroeconomics,filtering,detailed,DO,wrong_output,0,
+gemma2_2b_it,10,macroeconomics,filtering,detailed,FDO,success,1,
+gemma2_2b_it,11,macroeconomics,ranking,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmprdm2avx8/_gen.py"", line 4, in <module>
+    input_files = [f for f in os.listdir('.') if f.endswith('.csv')]
+                              ^^
+NameErro"
+gemma2_2b_it,11,macroeconomics,ranking,base,FDO,success,1,
+gemma2_2b_it,11,macroeconomics,ranking,detailed,DO,success,1,
+gemma2_2b_it,11,macroeconomics,ranking,detailed,FDO,success,1,
+gemma2_2b_it,12,climatology,feature_extraction,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpb5vsk2r_/_gen.py"", line 15, in <module>
+    df_combined = df_combined.assign(year=df_combined['date'].dt.year, month=df_combined['date'].dt.month, da"
+gemma2_2b_it,12,climatology,feature_extraction,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp98j1qwhy/_gen.py"", line 7, in <module>
+    df['year'] = df['date'].dt.year
+                 ^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-pack"
+gemma2_2b_it,12,climatology,feature_extraction,detailed,DO,exec_error,0,"  File ""/tmp/tmp61ledve_/_gen.py"", line 51
+    df = df.assign(temperature
+                  ^
+SyntaxError: '(' was never closed
+"
+gemma2_2b_it,12,climatology,feature_extraction,detailed,FDO,success,1,
+gemma2_2b_it,13,climatology,unit_conversion,base,DO,wrong_output,0,
+gemma2_2b_it,13,climatology,unit_conversion,base,FDO,wrong_output,0,
+gemma2_2b_it,13,climatology,unit_conversion,detailed,DO,wrong_output,0,
+gemma2_2b_it,13,climatology,unit_conversion,detailed,FDO,wrong_output,0,
+gemma2_2b_it,14,climatology,rolling_window,base,DO,success,1,
+gemma2_2b_it,14,climatology,rolling_window,base,FDO,success,1,
+gemma2_2b_it,14,climatology,rolling_window,detailed,DO,success,1,
+gemma2_2b_it,14,climatology,rolling_window,detailed,FDO,success,1,
+gemma2_2b_it,15,climatology,multi_aggregation,base,DO,wrong_output,0,
+gemma2_2b_it,15,climatology,multi_aggregation,base,FDO,wrong_output,0,
+gemma2_2b_it,15,climatology,multi_aggregation,detailed,DO,wrong_output,0,
+gemma2_2b_it,15,climatology,multi_aggregation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_6nmji8y/_gen.py"", line 11, in <module>
+    df_output.columns = ['date', 'min', 'max']
+    ^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-p"
+gemma2_2b_it,16,data_engineering,format_conversion,base,DO,wrong_output,0,
+gemma2_2b_it,16,data_engineering,format_conversion,base,FDO,success,1,
+gemma2_2b_it,16,data_engineering,format_conversion,detailed,DO,success,1,
+gemma2_2b_it,16,data_engineering,format_conversion,detailed,FDO,success,1,
+gemma2_2b_it,17,data_engineering,format_conversion,base,DO,success,1,
+gemma2_2b_it,17,data_engineering,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp__r9zyh_/_gen.py"", line 8, in <module>
+    pq.write_table(df, ""gdp_output.parquet"")
+  File ""/usr/local/lib/python3.12/dist-packages/pyarrow/parquet/c"
+gemma2_2b_it,17,data_engineering,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpwj1sabdg/_gen.py"", line 8, in <module>
+    pq.write_table(df, ""gdp_output.parquet"")
+  File ""/usr/local/lib/python3.12/dist-packages/pyarrow/parquet/c"
+gemma2_2b_it,17,data_engineering,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_jh1vwkq/_gen.py"", line 8, in <module>
+    pq.write_table(df, ""gdp_output.parquet"")
+  File ""/usr/local/lib/python3.12/dist-packages/pyarrow/parquet/c"
+gemma2_2b_it,18,biology,aggregation,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpvvxflz4q/_gen.py"", line 4, in <module>
+    input_files = [f for f in os.listdir('.') if f.endswith('.csv')]
+                              ^^
+NameErro"
+gemma2_2b_it,18,biology,aggregation,base,FDO,wrong_output,0,
+gemma2_2b_it,18,biology,aggregation,detailed,DO,wrong_output,0,
+gemma2_2b_it,18,biology,aggregation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp8rnlfuey/_gen.py"", line 8, in <module>
+    iris_species_means = iris_df.groupby(""species"")[""sepal_length"", ""sepal_width"", ""petal_length"", ""petal_widt"
+gemma2_2b_it,19,biology,filtering,base,DO,success,1,
+gemma2_2b_it,19,biology,filtering,base,FDO,success,1,
+gemma2_2b_it,19,biology,filtering,detailed,DO,success,1,
+gemma2_2b_it,19,biology,filtering,detailed,FDO,success,1,
+gemma2_2b_it,20,ecology,cleaning,base,DO,success,1,
+gemma2_2b_it,20,ecology,cleaning,base,FDO,success,1,
+gemma2_2b_it,20,ecology,cleaning,detailed,DO,wrong_output,0,
+gemma2_2b_it,20,ecology,cleaning,detailed,FDO,success,1,
+gemma2_2b_it,21,ecology,unit_conversion,base,DO,success,1,
+gemma2_2b_it,21,ecology,unit_conversion,base,FDO,success,1,
+gemma2_2b_it,21,ecology,unit_conversion,detailed,DO,success,1,
+gemma2_2b_it,21,ecology,unit_conversion,detailed,FDO,success,1,
+gemma2_2b_it,22,transportation,reshape,base,DO,wrong_output,0,
+gemma2_2b_it,22,transportation,reshape,base,FDO,wrong_output,0,
+gemma2_2b_it,22,transportation,reshape,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp9uhp_wz3/_gen.py"", line 8, in <module>
+    airpassengers_wide_df = airpassengers_df.melt(id_vars=['year'], var_name='month', value_name='passengers')"
+gemma2_2b_it,22,transportation,reshape,detailed,FDO,wrong_output,0,
+gemma2_2b_it,23,health,normalization,base,DO,wrong_output,0,
+gemma2_2b_it,23,health,normalization,base,FDO,success,1,
+gemma2_2b_it,23,health,normalization,detailed,DO,success,1,
+gemma2_2b_it,23,health,normalization,detailed,FDO,success,1,
+gemma2_2b_it,24,health,descriptive_stats,base,DO,wrong_output,0,
+gemma2_2b_it,24,health,descriptive_stats,base,FDO,wrong_output,0,
+gemma2_2b_it,24,health,descriptive_stats,detailed,DO,wrong_output,0,
+gemma2_2b_it,24,health,descriptive_stats,detailed,FDO,success,1,
+gemma2_2b_it,25,chemistry,correlation,base,DO,wrong_output,0,
+gemma2_2b_it,25,chemistry,correlation,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp5o7f0m0v/_gen.py"", line 7, in <module>
+    df.columns = [""feature"", ""alcohol"", ""malic_acid"", ""ash"", ""magnesium""]
+    ^^^^^^^^^^
+  File ""/usr/local/li"
+gemma2_2b_it,25,chemistry,correlation,detailed,DO,wrong_output,0,
+gemma2_2b_it,25,chemistry,correlation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+gemma2_2b_it,26,physiology,feature_engineering,base,DO,success,1,
+gemma2_2b_it,26,physiology,feature_engineering,base,FDO,success,1,
+gemma2_2b_it,26,physiology,feature_engineering,detailed,DO,success,1,
+gemma2_2b_it,26,physiology,feature_engineering,detailed,FDO,success,1,
+gemma2_2b_it,27,astronomy,cleaning,base,DO,wrong_output,0,
+gemma2_2b_it,27,astronomy,cleaning,base,FDO,success,1,
+gemma2_2b_it,27,astronomy,cleaning,detailed,DO,wrong_output,0,
+gemma2_2b_it,27,astronomy,cleaning,detailed,FDO,success,1,
+gemma2_2b_it,28,astronomy,filtering,base,DO,wrong_output,0,
+gemma2_2b_it,28,astronomy,filtering,base,FDO,success,1,
+gemma2_2b_it,28,astronomy,filtering,detailed,DO,success,1,
+gemma2_2b_it,28,astronomy,filtering,detailed,FDO,success,1,
+gemma2_2b_it,29,astronomy,ranking,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpe0gxjsdp/_gen.py"", line 4, in <module>
+    input_files = [f for f in os.listdir('.') if f.endswith('.csv')]
+                              ^^
+NameErro"
+gemma2_2b_it,29,astronomy,ranking,base,FDO,success,1,
+gemma2_2b_it,29,astronomy,ranking,detailed,DO,wrong_output,0,
+gemma2_2b_it,29,astronomy,ranking,detailed,FDO,success,1,
+gemma2_2b_it,30,hospitality,aggregation,base,DO,wrong_output,0,
+gemma2_2b_it,30,hospitality,aggregation,base,FDO,wrong_output,0,
+gemma2_2b_it,30,hospitality,aggregation,detailed,DO,wrong_output,0,
+gemma2_2b_it,30,hospitality,aggregation,detailed,FDO,success,1,
+gemma2_2b_it,31,hospitality,feature_engineering,base,DO,wrong_output,0,
+gemma2_2b_it,31,hospitality,feature_engineering,base,FDO,success,1,
+gemma2_2b_it,31,hospitality,feature_engineering,detailed,DO,success,1,
+gemma2_2b_it,31,hospitality,feature_engineering,detailed,FDO,success,1,
+gemma2_2b_it,32,hospitality,pivot_table,base,DO,exec_error,0,"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""index.pyx"", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File ""index.pyx"", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File ""pandas/_libs/hash"
+gemma2_2b_it,32,hospitality,pivot_table,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpxcax03_t/_gen.py"", line 7, in <module>
+    pivot_df = df.pivot(index='day', columns='time', values='tip')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+gemma2_2b_it,32,hospitality,pivot_table,detailed,DO,exec_error,0,"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""index.pyx"", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File ""index.pyx"", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File ""pandas/_libs/hash"
+gemma2_2b_it,32,hospitality,pivot_table,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpo1ghyrfb/_gen.py"", line 8, in <module>
+    pivot_df = input_df.pivot(index='day', columns='time', values='tip').reset_index()
+               ^^^^^^^^"
+gemma2_2b_it,33,automotive,aggregation,base,DO,success,1,
+gemma2_2b_it,33,automotive,aggregation,base,FDO,success,1,
+gemma2_2b_it,33,automotive,aggregation,detailed,DO,wrong_output,0,
+gemma2_2b_it,33,automotive,aggregation,detailed,FDO,wrong_output,0,
+gemma2_2b_it,34,automotive,binning,base,DO,wrong_output,0,
+gemma2_2b_it,34,automotive,binning,base,FDO,success,1,
+gemma2_2b_it,34,automotive,binning,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp9g3hsp0a/_gen.py"", line 30, in <module>
+    df_output = df_output.append({'name': name, 'horsepower': horsepower, 'hp_category': hp_category}, ignore"
+gemma2_2b_it,34,automotive,binning,detailed,FDO,success,1,
+gemma2_2b_it,35,automotive,cleaning,base,DO,wrong_output,0,
+gemma2_2b_it,35,automotive,cleaning,base,FDO,success,1,
+gemma2_2b_it,35,automotive,cleaning,detailed,DO,wrong_output,0,
+gemma2_2b_it,35,automotive,cleaning,detailed,FDO,success,1,
+gemma2_2b_it,36,demographics,crosstab,base,DO,wrong_output,0,compare error: No columns to parse from file
+gemma2_2b_it,36,demographics,crosstab,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmppzrcvbfj/_gen.py"", line 9, in <module>
+    df = df.pivot(index=""survived"", columns=""class"", values=""class"")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+gemma2_2b_it,36,demographics,crosstab,detailed,DO,wrong_output,0,compare error: No columns to parse from file
+gemma2_2b_it,36,demographics,crosstab,detailed,FDO,wrong_output,0,compare error: No columns to parse from file
+gemma2_2b_it,37,demographics,groupby_rate,base,DO,wrong_output,0,
+gemma2_2b_it,37,demographics,groupby_rate,base,FDO,success,1,
+gemma2_2b_it,37,demographics,groupby_rate,detailed,DO,success,1,
+gemma2_2b_it,37,demographics,groupby_rate,detailed,FDO,success,1,
+gemma2_2b_it,38,biology,melt,base,DO,wrong_output,0,
+gemma2_2b_it,38,biology,melt,base,FDO,success,1,
+gemma2_2b_it,38,biology,melt,detailed,DO,success,1,
+gemma2_2b_it,38,biology,melt,detailed,FDO,success,1,
+gemma2_2b_it,39,atmospheric,resample,base,DO,wrong_output,0,
+gemma2_2b_it,39,atmospheric,resample,base,FDO,exec_error,0,"/tmp/tmpho10fhpz/_gen.py:7: FutureWarning: 'Y' is deprecated and will be removed in a future version, please use 'YE' instead.
+  df = df.resample('Y').mean()
+Traceback (most recent call last):
+  File "
+gemma2_2b_it,39,atmospheric,resample,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpwy3b9fuj/_gen.py"", line 8, in <module>
+    co2_annual = co2_data.groupby('year')['co2'].mean()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr"
+gemma2_2b_it,39,atmospheric,resample,detailed,FDO,success,1,
+gemma2_2b_it,40,solar_physics,diff,base,DO,success,1,
+gemma2_2b_it,40,solar_physics,diff,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpspcgwqc7/_gen.py"", line 8, in <module>
+    df.fillna(value=np.nan, inplace=True)
+                    ^^
+NameError: name 'np' is not defined
+"
+gemma2_2b_it,40,solar_physics,diff,detailed,DO,success,1,
+gemma2_2b_it,40,solar_physics,diff,detailed,FDO,success,1,
+gemma2_2b_it,41,finance,pct_change,base,DO,success,1,
+gemma2_2b_it,41,finance,pct_change,base,FDO,success,1,
+gemma2_2b_it,41,finance,pct_change,detailed,DO,success,1,
+gemma2_2b_it,41,finance,pct_change,detailed,FDO,wrong_output,0,
+gemma2_2b_it,42,climatology,fillna,base,DO,success,1,
+gemma2_2b_it,42,climatology,fillna,base,FDO,success,1,
+gemma2_2b_it,42,climatology,fillna,detailed,DO,success,1,
+gemma2_2b_it,42,climatology,fillna,detailed,FDO,success,1,
+gemma2_2b_it,43,energy,cumulative,base,DO,success,1,
+gemma2_2b_it,43,energy,cumulative,base,FDO,success,1,
+gemma2_2b_it,43,energy,cumulative,detailed,DO,success,1,
+gemma2_2b_it,43,energy,cumulative,detailed,FDO,success,1,
+gemma2_2b_it,44,demographics,value_counts,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpncwxmopa/_gen.py"", line 11, in <module>
+    input_files = [f for f in os.listdir('.') if f.endswith('.csv')]
+                              ^^
+NameErr"
+gemma2_2b_it,44,demographics,value_counts,base,FDO,success,1,
+gemma2_2b_it,44,demographics,value_counts,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpo9p536wa/_gen.py"", line 9, in <module>
+    titanic_class_counts = process_data('titanic_vc_input.csv')
+                           ^^^^^^^^^^^^^^^^^^^"
+gemma2_2b_it,44,demographics,value_counts,detailed,FDO,wrong_output,0,
+gemma2_2b_it,45,economics,log_transform,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpjg22hxkg/_gen.py"", line 7, in <module>
+    df[""log_pop""] = np.log(df[""pop""])
+                    ^^
+NameError: name 'np' is not defined
+"
+gemma2_2b_it,45,economics,log_transform,base,FDO,wrong_output,0,
+gemma2_2b_it,45,economics,log_transform,detailed,DO,success,1,
+gemma2_2b_it,45,economics,log_transform,detailed,FDO,success,1,
+gemma2_2b_it,46,automotive,one_hot,base,DO,wrong_output,0,
+gemma2_2b_it,46,automotive,one_hot,base,FDO,wrong_output,0,
+gemma2_2b_it,46,automotive,one_hot,detailed,DO,success,1,
+gemma2_2b_it,46,automotive,one_hot,detailed,FDO,wrong_output,0,
+gemma2_2b_it,47,hospitality,quantile_binning,base,DO,wrong_output,0,
+gemma2_2b_it,47,hospitality,quantile_binning,base,FDO,success,1,
+gemma2_2b_it,47,hospitality,quantile_binning,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpsi6zhtlx/_gen.py"", line 8, in <module>
+    input_df['bill_quartile'] = input_df[['total_bill', 'tip']].quantile([0.25, 0.5, 0.75])
+    ~~~~~~~~^^^^^^"
+gemma2_2b_it,47,hospitality,quantile_binning,detailed,FDO,success,1,
+gemma2_2b_it,48,climatology,groupby_transform,base,DO,wrong_output,0,
+gemma2_2b_it,48,climatology,groupby_transform,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpeh1ojhmv/_gen.py"", line 7, in <module>
+    df['temp_centered'] = df['temp_max'] - df['temp_max'].groupby(df['date'].dt.month).transform('mean')
+     "
+gemma2_2b_it,48,climatology,groupby_transform,detailed,DO,wrong_output,0,
+gemma2_2b_it,48,climatology,groupby_transform,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpbm5l2ny5/_gen.py"", line 17, in <module>
+    df['temp_centered'] = df['temp_max'] - df['temp_max'].groupby(df['date'].dt.month).transform('mean')
+    "
+gemma2_2b_it,49,data_engineering,format_conversion,base,DO,success,1,
+gemma2_2b_it,49,data_engineering,format_conversion,base,FDO,wrong_output,0,
+gemma2_2b_it,49,data_engineering,format_conversion,detailed,DO,success,1,
+gemma2_2b_it,49,data_engineering,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp8zdci797/_gen.py"", line 4, in <module>
+    from pandas.io.formats.excel import ExcelWriter
+ImportError: cannot import name 'ExcelWriter' from 'pandas"

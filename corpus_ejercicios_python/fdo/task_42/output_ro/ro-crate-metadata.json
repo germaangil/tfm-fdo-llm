@@ -1,0 +1,112 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "The 'temp_max' column has missing values (NaN). Fill them using forward fill (propagate the last valid observation forward).",
+            "hasPart": [
+                {
+                    "@id": "seattle_filled.csv"
+                }
+            ],
+            "identifier": "https://github.com/vega/vega-datasets",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "fillna"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 42 (OUTPUT) - fillna"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"method\": \"ffill\"}",
+            "name": "climatology / fillna",
+            "url": "https://github.com/vega/vega-datasets"
+        },
+        {
+            "@id": "seattle_filled.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temp_max"
+            ],
+            "contentSize": 440,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "seattle_filled.csv",
+            "numericColumns": [
+                "temp_max"
+            ],
+            "rowCount": 25,
+            "variableMeasured": [
+                "date",
+                "temp_max"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-seattle_fill_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "seattle_fill_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "The 'temp_max' column has missing values (NaN). Fill them using forward fill (propagate the last valid observation forward).",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-seattle_fill_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "seattle_filled.csv"
+                }
+            ]
+        }
+    ]
+}

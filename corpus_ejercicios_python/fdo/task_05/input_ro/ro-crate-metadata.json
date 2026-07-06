@@ -1,0 +1,84 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "Aggregate country-level GDP statistics up to their continent (the 'region' column), summing 'gdp_value' for each region.",
+            "hasPart": [
+                {
+                    "@id": "gdp_regiones_raw.csv"
+                }
+            ],
+            "identifier": "https://data.worldbank.org/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "macroeconomics",
+                "spatial_aggregation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 5 (INPUT) - spatial_aggregation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"metric\": \"GDP_by_continent\", \"region_source\": \"country_converter ISO3->continent (Stadler 2017, JOSS)\"}",
+            "name": "macroeconomics / spatial_aggregation",
+            "url": "https://data.worldbank.org/"
+        },
+        {
+            "@id": "gdp_regiones_raw.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "country",
+                "region"
+            ],
+            "columnCount": 3,
+            "columnNames": [
+                "country",
+                "region",
+                "gdp_value"
+            ],
+            "contentSize": 463,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "gdp_regiones_raw.csv",
+            "numericColumns": [
+                "gdp_value"
+            ],
+            "rowCount": 12,
+            "variableMeasured": [
+                "country",
+                "region",
+                "gdp_value"
+            ]
+        }
+    ]
+}

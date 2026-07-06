@@ -1,0 +1,124 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Sort the rows by 'orbital_period' in descending order and keep the top 10 rows.",
+            "hasPart": [
+                {
+                    "@id": "planets_top10.csv"
+                }
+            ],
+            "identifier": "https://exoplanetarchive.ipac.caltech.edu/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "astronomy",
+                "ranking"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 29 (OUTPUT) - ranking"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"op\": \"top_n\", \"n\": 10}",
+            "name": "astronomy / ranking",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/"
+        },
+        {
+            "@id": "planets_top10.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "method"
+            ],
+            "columnCount": 6,
+            "columnNames": [
+                "method",
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ],
+            "contentSize": 452,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": true,
+            "name": "planets_top10.csv",
+            "numericColumns": [
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ],
+            "rowCount": 10,
+            "variableMeasured": [
+                "method",
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-planets_rank_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "planets_rank_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Sort the rows by 'orbital_period' in descending order and keep the top 10 rows.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-planets_rank_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "planets_top10.csv"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,468 @@
+model,task_id,domain,category,prompt_type,data_type,verdict,success,error
+qwen2_5_0_5b,0,climatology,format_conversion,base,DO,wrong_output,0,
+qwen2_5_0_5b,0,climatology,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpa485omrn/_gen.py"", line 2, in <module>
+    from zarr import load_zarr
+ImportError: cannot import name 'load_zarr' from 'zarr' (/usr/local/lib/python3"
+qwen2_5_0_5b,0,climatology,format_conversion,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,0,climatology,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp86c7ncvq/_gen.py"", line 2, in <module>
+    from zarr import load_zarr
+ImportError: cannot import name 'load_zarr' from 'zarr' (/usr/local/lib/python3"
+qwen2_5_0_5b,1,geospatial,format_conversion,base,DO,wrong_output,0,
+qwen2_5_0_5b,1,geospatial,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpi1yd9ta7/_gen.py"", line 40, in <module>
+    transform_input_to_output('noaa_raster.nc')
+  File ""/tmp/tmpi1yd9ta7/_gen.py"", line 24, in transform_inpu"
+qwen2_5_0_5b,1,geospatial,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/xarray/core/dataset.py"", line 1248, in _construct_dataarray
+    variable = self._variables[name]
+               ~~~~~"
+qwen2_5_0_5b,1,geospatial,format_conversion,detailed,FDO,exec_error,0,"rn cls(manager, group=group, mode=mode, lock=lock, autoclose=autoclose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/"
+qwen2_5_0_5b,2,geospatial_vector,format_conversion,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpejjlbec0/_gen.py"", line 20, in <module>
+    transformed_geojson = transform_input_to_geojson(input_files)
+                          ^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,2,geospatial_vector,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp00hi6io6/_gen.py"", line 2, in <module>
+    from fiona import Feature, MemoryLayer
+ModuleNotFoundError: No module named 'fiona'
+"
+qwen2_5_0_5b,2,geospatial_vector,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmprxto8zk1/_gen.py"", line 29, in <module>
+    process_input_files(input_files)
+  File ""/tmp/tmprxto8zk1/_gen.py"", line 14, in process_input_files
+    i"
+qwen2_5_0_5b,2,geospatial_vector,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpp0w42pck/_gen.py"", line 45, in <module>
+    df = load_and_convert_data(input_files)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmpp0w42"
+qwen2_5_0_5b,3,climatology,temporal_aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,3,climatology,temporal_aggregation,base,FDO,wrong_output,0,
+qwen2_5_0_5b,3,climatology,temporal_aggregation,detailed,DO,exec_error,0,"/tmp/tmplcsh3_ep/_gen.py:13: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  mensual_df = diaria_df.set_index('date').resample('M').mean()
+Tracebac"
+qwen2_5_0_5b,3,climatology,temporal_aggregation,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,4,climatology,temporal_aggregation,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpibq9i1rc/_gen.py"", line 7, in <module>
+    output_data = input_data[['year', 'temperature']].rename(columns={'temperature': 'temperature'}).to_csv('t"
+qwen2_5_0_5b,4,climatology,temporal_aggregation,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpux3u9wbw/_gen.py"", line 8, in <module>
+    'year': input_df['date'].dt.year,
+            ^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-p"
+qwen2_5_0_5b,4,climatology,temporal_aggregation,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpzd8z5tii/_gen.py"", line 8, in <module>
+    'year': [int(year) for year in input_data['date']],
+             ^^^^^^^^^
+ValueError: invalid literal for"
+qwen2_5_0_5b,4,climatology,temporal_aggregation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_d0ra_o8/_gen.py"", line 16, in <module>
+    df_output = pd.DataFrame(output_data, index=[0])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  F"
+qwen2_5_0_5b,5,macroeconomics,spatial_aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,5,macroeconomics,spatial_aggregation,base,FDO,wrong_output,0,
+qwen2_5_0_5b,5,macroeconomics,spatial_aggregation,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,5,macroeconomics,spatial_aggregation,detailed,FDO,success,1,
+qwen2_5_0_5b,6,macroeconomics,spatial_aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,6,macroeconomics,spatial_aggregation,base,FDO,exec_error,0,"al/lib/python3.12/dist-packages/pandas/core/generic.py"", line 6643, in astype
+    new_data = self._mgr.astype(dtype=dtype, copy=copy, errors=errors)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,6,macroeconomics,spatial_aggregation,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,6,macroeconomics,spatial_aggregation,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,7,climatology,unit_conversion,base,DO,wrong_output,0,
+qwen2_5_0_5b,7,climatology,unit_conversion,base,FDO,wrong_output,0,
+qwen2_5_0_5b,7,climatology,unit_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpb_mgpvty/_gen.py"", line 11, in <module>
+    df_output = pd.read_csv(output_file, sep=',', header=None, names=['date', 'temperature_f'])
+             "
+qwen2_5_0_5b,7,climatology,unit_conversion,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,8,climatology,interpolation,base,DO,wrong_output,0,
+qwen2_5_0_5b,8,climatology,interpolation,base,FDO,success,1,
+qwen2_5_0_5b,8,climatology,interpolation,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpxu3hrqvo/_gen.py"", line 13, in <module>
+    df = read_input(input_file)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmpxu3hrqvo/_gen.py"", line 4, in"
+qwen2_5_0_5b,8,climatology,interpolation,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,9,macroeconomics,dataset_union,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmptr8ve_ag/_gen.py"", line 13, in <module>
+    merged_data = pd.merge(merged_data, df, on='code', how='left')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,9,macroeconomics,dataset_union,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpxdihcs2i/_gen.py"", line 11, in <module>
+    merged_df = df_input.merge(df_output, on='code', how='inner')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,9,macroeconomics,dataset_union,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpis8r6al2/_gen.py"", line 11, in <module>
+    df_output = pd.read_csv(output_file, sep=',')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/"
+qwen2_5_0_5b,9,macroeconomics,dataset_union,detailed,FDO,success,1,
+qwen2_5_0_5b,10,macroeconomics,filtering,base,DO,wrong_output,0,
+qwen2_5_0_5b,10,macroeconomics,filtering,base,FDO,success,1,
+qwen2_5_0_5b,10,macroeconomics,filtering,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,10,macroeconomics,filtering,detailed,FDO,success,1,
+qwen2_5_0_5b,11,macroeconomics,ranking,base,DO,wrong_output,0,
+qwen2_5_0_5b,11,macroeconomics,ranking,base,FDO,success,1,
+qwen2_5_0_5b,11,macroeconomics,ranking,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpi4qmk3qw/_gen.py"", line 16, in <module>
+    combined_df.columns = combined_df.columns.droplevel(0).rename(columns={'country': 'country', 'gdp_usd': '"
+qwen2_5_0_5b,11,macroeconomics,ranking,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmplfidqpyl/_gen.py"", line 16, in <module>
+    merged_data.columns = ['Country', 'GDP']
+    ^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-p"
+qwen2_5_0_5b,12,climatology,feature_extraction,base,DO,wrong_output,0,
+qwen2_5_0_5b,12,climatology,feature_extraction,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpaqeb6zs3/_gen.py"", line 7, in <module>
+    output_data = input_data[['date', 'temperature', 'year', 'month', 'day']].copy()
+                  ~~~~~~~"
+qwen2_5_0_5b,12,climatology,feature_extraction,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,12,climatology,feature_extraction,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,13,climatology,unit_conversion,base,DO,wrong_output,0,
+qwen2_5_0_5b,13,climatology,unit_conversion,base,FDO,wrong_output,0,
+qwen2_5_0_5b,13,climatology,unit_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp0724dljd/_gen.py"", line 13, in <module>
+    df.columns = ['date', 'temperature']
+    ^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/panda"
+qwen2_5_0_5b,13,climatology,unit_conversion,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,14,climatology,rolling_window,base,DO,wrong_output,0,
+qwen2_5_0_5b,14,climatology,rolling_window,base,FDO,wrong_output,0,
+qwen2_5_0_5b,14,climatology,rolling_window,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp8qta4sd0/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('temp_rolling_output.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,14,climatology,rolling_window,detailed,FDO,success,1,
+qwen2_5_0_5b,15,climatology,multi_aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,15,climatology,multi_aggregation,base,FDO,wrong_output,0,
+qwen2_5_0_5b,15,climatology,multi_aggregation,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,15,climatology,multi_aggregation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmptlxk8mv0/_gen.py"", line 7, in <module>
+    output_data = pd.DataFrame({
+                  ^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packa"
+qwen2_5_0_5b,16,data_engineering,format_conversion,base,DO,success,1,
+qwen2_5_0_5b,16,data_engineering,format_conversion,base,FDO,success,1,
+qwen2_5_0_5b,16,data_engineering,format_conversion,detailed,DO,success,1,
+qwen2_5_0_5b,16,data_engineering,format_conversion,detailed,FDO,success,1,
+qwen2_5_0_5b,17,data_engineering,format_conversion,base,DO,success,1,
+qwen2_5_0_5b,17,data_engineering,format_conversion,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmptgyqiv7f/_gen.py"", line 18, in <module>
+    transform_and_write('gdp_to_parquet_input.csv', 'gdp_output.parquet')
+  File ""/tmp/tmptgyqiv7f/_gen.py"", "
+qwen2_5_0_5b,17,data_engineering,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpnij82ckq/_gen.py"", line 11, in <module>
+    'code': [EGY, CHN, ARB, ECS, LBY, IDB, SYC, UMC, KGZ, SST],
+             ^^^
+NameError: name 'EGY' is not"
+qwen2_5_0_5b,17,data_engineering,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp7fnmua8_/_gen.py"", line 2, in <module>
+    import parqwrite
+ModuleNotFoundError: No module named 'parqwrite'
+"
+qwen2_5_0_5b,18,biology,aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,18,biology,aggregation,base,FDO,wrong_output,0,
+qwen2_5_0_5b,18,biology,aggregation,detailed,DO,success,1,
+qwen2_5_0_5b,18,biology,aggregation,detailed,FDO,success,1,
+qwen2_5_0_5b,19,biology,filtering,base,DO,wrong_output,0,
+qwen2_5_0_5b,19,biology,filtering,base,FDO,success,1,
+qwen2_5_0_5b,19,biology,filtering,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,19,biology,filtering,detailed,FDO,success,1,
+qwen2_5_0_5b,20,ecology,cleaning,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpvu_4ddzb/_gen.py"", line 40, in <module>
+    transform_penguins('/path/to/input/penguins_input.csv')
+  File ""/tmp/tmpvu_4ddzb/_gen.py"", line 14, in tr"
+qwen2_5_0_5b,20,ecology,cleaning,base,FDO,success,1,
+qwen2_5_0_5b,20,ecology,cleaning,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,20,ecology,cleaning,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpofs4iugf/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('penguins_clean.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File"
+qwen2_5_0_5b,21,ecology,unit_conversion,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp6sbnwt2_/_gen.py"", line 38, in <module>
+    transform_penguins_mass('penguins_mass_input.csv')
+  File ""/tmp/tmp6sbnwt2_/_gen.py"", line 32, in transfo"
+qwen2_5_0_5b,21,ecology,unit_conversion,base,FDO,success,1,
+qwen2_5_0_5b,21,ecology,unit_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp44rbk1k8/_gen.py"", line 7, in <module>
+    output_df = pd.DataFrame(input_df.columns.tolist(), index=input_df.index)
+                ^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,21,ecology,unit_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpho56fac2/_gen.py"", line 9, in <module>
+    **{col: float(val) / 1000 for col, val in zip(input_data.columns, input_data.values[1:])},  # Divide each "
+qwen2_5_0_5b,22,transportation,reshape,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpxqrw9aay/_gen.py"", line 25, in <module>
+    transformed_data = transform_airpassengers('airpassengers_input.csv')
+                       ^^^^^^^^^^^^"
+qwen2_5_0_5b,22,transportation,reshape,base,FDO,wrong_output,0,
+qwen2_5_0_5b,22,transportation,reshape,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,22,transportation,reshape,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpp1g1_79k/_gen.py"", line 7, in <module>
+    input_data.columns = ['year', 'April', 'August', 'December', 'February', 'January', 'July', 'June', 'March"
+qwen2_5_0_5b,23,health,normalization,base,DO,wrong_output,0,
+qwen2_5_0_5b,23,health,normalization,base,FDO,success,1,
+qwen2_5_0_5b,23,health,normalization,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpz23yfw33/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('diabetes_norm.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File """
+qwen2_5_0_5b,23,health,normalization,detailed,FDO,success,1,
+qwen2_5_0_5b,24,health,descriptive_stats,base,DO,wrong_output,0,
+qwen2_5_0_5b,24,health,descriptive_stats,base,FDO,wrong_output,0,
+qwen2_5_0_5b,24,health,descriptive_stats,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmphaf79qqf/_gen.py"", line 10, in <module>
+    output_df.columns = ['column', 'mean', 'std', 'min', 'max']
+    ^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/"
+qwen2_5_0_5b,24,health,descriptive_stats,detailed,FDO,success,1,
+qwen2_5_0_5b,25,chemistry,correlation,base,DO,exec_error,0,output 'wine_corr.csv' not produced
+qwen2_5_0_5b,25,chemistry,correlation,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_ofpe81u/_gen.py"", line 14, in <module>
+    correlation_output = pd.DataFrame(correlation_matrix.values, columns=wine_corr.columns[:-1], index=wine_c"
+qwen2_5_0_5b,25,chemistry,correlation,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,25,chemistry,correlation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmplqyz12_f/_gen.py"", line 8, in <module>
+    output_df['feature'] = range(1, len(output_df.columns) + 1)
+    ~~~~~~~~~^^^^^^^^^^^
+  File ""/usr/local/li"
+qwen2_5_0_5b,26,physiology,feature_engineering,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,26,physiology,feature_engineering,base,FDO,success,1,
+qwen2_5_0_5b,26,physiology,feature_engineering,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,26,physiology,feature_engineering,detailed,FDO,success,1,
+qwen2_5_0_5b,27,astronomy,cleaning,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpc_ovbigw/_gen.py"", line 39, in <module>
+    transform_planets('input_data/planets_clean_input.csv')
+  File ""/tmp/tmpc_ovbigw/_gen.py"", line 12, in tr"
+qwen2_5_0_5b,27,astronomy,cleaning,base,FDO,success,1,
+qwen2_5_0_5b,27,astronomy,cleaning,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,27,astronomy,cleaning,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpec85d7uu/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('planets_clean.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File """
+qwen2_5_0_5b,28,astronomy,filtering,base,DO,wrong_output,0,
+qwen2_5_0_5b,28,astronomy,filtering,base,FDO,success,1,
+qwen2_5_0_5b,28,astronomy,filtering,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,28,astronomy,filtering,detailed,FDO,success,1,
+qwen2_5_0_5b,29,astronomy,ranking,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_p0ont4p/_gen.py"", line 44, in <module>
+    transformed_data = transform_input(input_file_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,29,astronomy,ranking,base,FDO,success,1,
+qwen2_5_0_5b,29,astronomy,ranking,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,29,astronomy,ranking,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,30,hospitality,aggregation,base,DO,exec_error,0,"raceback (most recent call last):
+  File ""/tmp/tmp8oeib7kb/_gen.py"", line 14, in <module>
+    transform_data('tips_agg_input.csv')
+  File ""/tmp/tmp8oeib7kb/_gen.py"", line 8, in transform_data
+    tran"
+qwen2_5_0_5b,30,hospitality,aggregation,base,FDO,success,1,
+qwen2_5_0_5b,30,hospitality,aggregation,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,30,hospitality,aggregation,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpqxu6xlxt/_gen.py"", line 7, in <module>
+    output_data = pd.DataFrame({
+                  ^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packa"
+qwen2_5_0_5b,31,hospitality,feature_engineering,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpcr6icmco/_gen.py"", line 7, in <module>
+    output_data = input_data[['total_bill', 'tip', 'sex', 'smoker', 'day', 'time', 'size', 'tip_pct']].to_csv("
+qwen2_5_0_5b,31,hospitality,feature_engineering,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpi00ngbc0/_gen.py"", line 8, in <module>
+    output_data['tip_pct'] = output_data[['total_bill', 'tip']].div(output_data[['total_bill', 'tip']].sum(axi"
+qwen2_5_0_5b,31,hospitality,feature_engineering,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,31,hospitality,feature_engineering,detailed,FDO,success,1,
+qwen2_5_0_5b,32,hospitality,pivot_table,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp6ukxbf9u/_gen.py"", line 8, in <module>
+    output_df = input_data.pivot_table(index='day', columns='Dinner', values='Lunch', aggfunc=pd.Series.sum)
+ "
+qwen2_5_0_5b,32,hospitality,pivot_table,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp_9sbxe7f/_gen.py"", line 7, in <module>
+    pivot_output = input_data.pivot(index='day', columns='time', values='tip').reset_index()
+                 "
+qwen2_5_0_5b,32,hospitality,pivot_table,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpjkyr3im5/_gen.py"", line 7, in <module>
+    output_df = df.pivot_table(index='day', columns='Dinner', values='Lunch', aggfunc=np.sum)
+                "
+qwen2_5_0_5b,32,hospitality,pivot_table,detailed,FDO,success,1,
+qwen2_5_0_5b,33,automotive,aggregation,base,DO,wrong_output,0,
+qwen2_5_0_5b,33,automotive,aggregation,base,FDO,success,1,
+qwen2_5_0_5b,33,automotive,aggregation,detailed,DO,success,1,
+qwen2_5_0_5b,33,automotive,aggregation,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,34,automotive,binning,base,DO,wrong_output,0,
+qwen2_5_0_5b,34,automotive,binning,base,FDO,exec_error,0,output 'mpg_hp_bins.csv' not produced
+qwen2_5_0_5b,34,automotive,binning,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpx7cwk9mn/_gen.py"", line 18, in <module>
+    df.columns = ['name', 'horsepower', 'hp_category']
+    ^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-"
+qwen2_5_0_5b,34,automotive,binning,detailed,FDO,success,1,
+qwen2_5_0_5b,35,automotive,cleaning,base,DO,wrong_output,0,
+qwen2_5_0_5b,35,automotive,cleaning,base,FDO,success,1,
+qwen2_5_0_5b,35,automotive,cleaning,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpuzdmpb39/_gen.py"", line 28, in <module>
+    df.insert(0, 'name', df['name'])
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/frame.py"", l"
+qwen2_5_0_5b,35,automotive,cleaning,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmprtzzrnfc/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('mpg_clean.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/loc"
+qwen2_5_0_5b,36,demographics,crosstab,base,DO,wrong_output,0,
+qwen2_5_0_5b,36,demographics,crosstab,base,FDO,wrong_output,0,
+qwen2_5_0_5b,36,demographics,crosstab,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,36,demographics,crosstab,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,37,demographics,groupby_rate,base,DO,wrong_output,0,
+qwen2_5_0_5b,37,demographics,groupby_rate,base,FDO,success,1,
+qwen2_5_0_5b,37,demographics,groupby_rate,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,37,demographics,groupby_rate,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,38,biology,melt,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpfgkzdr0z/_gen.py"", line 21, in <module>
+    transform_data('/path/to/iris_melt_input.csv')
+  File ""/tmp/tmpfgkzdr0z/_gen.py"", line 12, in transform_d"
+qwen2_5_0_5b,38,biology,melt,base,FDO,success,1,
+qwen2_5_0_5b,38,biology,melt,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,38,biology,melt,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,39,atmospheric,resample,base,DO,wrong_output,0,
+qwen2_5_0_5b,39,atmospheric,resample,base,FDO,exec_error,0,"/tmp/tmpofvtmysg/_gen.py:15: FutureWarning: 'A' is deprecated and will be removed in a future version, please use 'YE' instead.
+  df_output['co2'] = df_output['co2'].resample('A').mean()
+Traceback (mo"
+qwen2_5_0_5b,39,atmospheric,resample,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp9a7cq6o3/_gen.py"", line 7, in <module>
+    output_df = input_df.set_index('year').reset_index()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/u"
+qwen2_5_0_5b,39,atmospheric,resample,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,40,solar_physics,diff,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,40,solar_physics,diff,base,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp7jagfu7z/_gen.py"", line 9, in <module>
+    output_df['diff'] = output_df['SUNACTIVITY'].apply(lambda x: x - output_df['SUNACTIVITY'].shift(1))
+    ~~"
+qwen2_5_0_5b,40,solar_physics,diff,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,40,solar_physics,diff,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,41,finance,pct_change,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp15jenjgp/_gen.py"", line 7, in <module>
+    output_data = input_data[['symbol', 'date', 'price']].rename(columns={'symbol': 'symbol_1', 'date': 'date_"
+qwen2_5_0_5b,41,finance,pct_change,base,FDO,success,1,
+qwen2_5_0_5b,41,finance,pct_change,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,41,finance,pct_change,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmprmoytvhy/_gen.py"", line 19, in <module>
+    pct_change = ((row['price'] / row['price'].shift(1)) - 1).fillna(0)
+                                  ^^^"
+qwen2_5_0_5b,42,climatology,fillna,base,DO,wrong_output,0,
+qwen2_5_0_5b,42,climatology,fillna,base,FDO,success,1,
+qwen2_5_0_5b,42,climatology,fillna,detailed,DO,exec_error,0,"le ""/usr/local/lib/python3.12/dist-packages/pandas/core/generic.py"", line 6643, in astype
+    new_data = self._mgr.astype(dtype=dtype, copy=copy, errors=errors)
+               ^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,42,climatology,fillna,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,43,energy,cumulative,base,DO,success,1,
+qwen2_5_0_5b,43,energy,cumulative,base,FDO,success,1,
+qwen2_5_0_5b,43,energy,cumulative,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,43,energy,cumulative,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,44,demographics,value_counts,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmppvwtnqos/_gen.py"", line 7, in <module>
+    output_data = input_data[['class', 'count']].rename(columns={'class': 'class_count'})
+                  ~~"
+qwen2_5_0_5b,44,demographics,value_counts,base,FDO,exec_error,0,"le ""/usr/local/lib/python3.12/dist-packages/pandas/core/generic.py"", line 6643, in astype
+    new_data = self._mgr.astype(dtype=dtype, copy=copy, errors=errors)
+               ^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,44,demographics,value_counts,detailed,DO,success,1,
+qwen2_5_0_5b,44,demographics,value_counts,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,45,economics,log_transform,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpiaxhbqwm/_gen.py"", line 9, in <module>
+    output_data = data[['country', 'year', 'pop', 'log_pop']].to_csv(output_file, index=False)
+               "
+qwen2_5_0_5b,45,economics,log_transform,base,FDO,exec_error,0,"y"", line 7, in <lambda>
+    output_data = input_data.assign(log_pop=lambda df: df['pop'].apply(lambda x: math.log10(x)))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^"
+qwen2_5_0_5b,45,economics,log_transform,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmppl56q1vq/_gen.py"", line 7, in <module>
+    output_data = pd.read_csv('gapminder_logpop.csv')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  "
+qwen2_5_0_5b,45,economics,log_transform,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpfs0y5ox3/_gen.py"", line 8, in <module>
+    output_data['log_pop'] = pd.Series(output_data['pop'].apply(lambda x: np.log10(x)))
+                      "
+qwen2_5_0_5b,46,automotive,one_hot,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpb2x8xq1w/_gen.py"", line 21, in <module>
+    transform_and_write('input_data/mpg_onehot_input.csv', 'output_data/mpg_onehot_output.csv')
+  File ""/tmp/"
+qwen2_5_0_5b,46,automotive,one_hot,base,FDO,wrong_output,0,
+qwen2_5_0_5b,46,automotive,one_hot,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp05g7xnuh/_gen.py"", line 7, in <module>
+    output_data = pd.DataFrame({
+                  ^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packa"
+qwen2_5_0_5b,46,automotive,one_hot,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpcz72q1z0/_gen.py"", line 7, in <module>
+    output_data = pd.DataFrame({
+                  ^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packa"
+qwen2_5_0_5b,47,hospitality,quantile_binning,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,47,hospitality,quantile_binning,base,FDO,exec_error,0,", 'tip']].apply(lambda x: x.quantile(q=4), axis=1).reset_index(drop=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12"
+qwen2_5_0_5b,47,hospitality,quantile_binning,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp2apk2pbo/_gen.py"", line 7, in <module>
+    output_df = pd.DataFrame({
+                ^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/"
+qwen2_5_0_5b,47,hospitality,quantile_binning,detailed,FDO,exec_error,0,"/tmp/tmpuw5l0bxb/_gen.py:8: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be exc"
+qwen2_5_0_5b,48,climatology,groupby_transform,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/pandas/core/indexes/base.py"", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^"
+qwen2_5_0_5b,48,climatology,groupby_transform,base,FDO,wrong_output,0,
+qwen2_5_0_5b,48,climatology,groupby_transform,detailed,DO,wrong_output,0,
+qwen2_5_0_5b,48,climatology,groupby_transform,detailed,FDO,wrong_output,0,
+qwen2_5_0_5b,49,data_engineering,format_conversion,base,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmp02z8iyd6/_gen.py"", line 17, in <module>
+    df_output = df_output.append({
+                ^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-pa"
+qwen2_5_0_5b,49,data_engineering,format_conversion,base,FDO,success,1,
+qwen2_5_0_5b,49,data_engineering,format_conversion,detailed,DO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpfxyj96q8/_gen.py"", line 11, in <module>
+    'code': [EGY, CHN, ARB, ECS, LBY, IDB, SYC],
+             ^^^
+NameError: name 'EGY' is not defined
+"
+qwen2_5_0_5b,49,data_engineering,format_conversion,detailed,FDO,exec_error,0,"Traceback (most recent call last):
+  File ""/tmp/tmpdep39dol/_gen.py"", line 6, in <module>
+    from xlsxwriter.workbook import Workbook
+ModuleNotFoundError: No module named 'xlsxwriter'
+"

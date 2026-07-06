@@ -1,0 +1,104 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:37+00:00",
+            "description": "Load the ESRI Shapefile containing official world country boundaries and export it into a standard GeoJSON file.",
+            "hasPart": [
+                {
+                    "@id": "world_countries.shp"
+                },
+                {
+                    "@id": "world_countries.shx"
+                },
+                {
+                    "@id": "world_countries.dbf"
+                },
+                {
+                    "@id": "world_countries.prj"
+                },
+                {
+                    "@id": "world_countries.cpg"
+                }
+            ],
+            "identifier": "https://github.com/johan/world.geo.json",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "geospatial_vector",
+                "format_conversion"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 2 (INPUT) - format_conversion"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"crs\": \"EPSG:4326\"}",
+            "name": "geospatial_vector / format_conversion",
+            "url": "https://github.com/johan/world.geo.json"
+        },
+        {
+            "@id": "world_countries.shp",
+            "@type": "File",
+            "contentSize": 4008,
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.shp"
+        },
+        {
+            "@id": "world_countries.shx",
+            "@type": "File",
+            "contentSize": 140,
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.shx"
+        },
+        {
+            "@id": "world_countries.dbf",
+            "@type": "File",
+            "contentSize": 903,
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.dbf"
+        },
+        {
+            "@id": "world_countries.prj",
+            "@type": "File",
+            "contentSize": 145,
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.prj"
+        },
+        {
+            "@id": "world_countries.cpg",
+            "@type": "File",
+            "contentSize": 5,
+            "encodingFormat": "application/octet-stream",
+            "name": "world_countries.cpg"
+        }
+    ]
+}

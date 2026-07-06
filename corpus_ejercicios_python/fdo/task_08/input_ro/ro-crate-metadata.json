@@ -1,0 +1,81 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "The input time series contains missing values (NaN) in the telemetry data. Impute these gaps using standard linear interpolation.",
+            "hasPart": [
+                {
+                    "@id": "noaa_missing_telemetry.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "interpolation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 8 (INPUT) - interpolation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"method\": \"linear\"}",
+            "name": "climatology / interpolation",
+            "url": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2"
+        },
+        {
+            "@id": "noaa_missing_telemetry.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temperature_k"
+            ],
+            "contentSize": 187,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": true,
+            "name": "noaa_missing_telemetry.csv",
+            "numericColumns": [
+                "temperature_k"
+            ],
+            "rowCount": 6,
+            "variableMeasured": [
+                "date",
+                "temperature_k"
+            ]
+        }
+    ]
+}

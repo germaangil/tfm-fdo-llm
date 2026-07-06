@@ -1,0 +1,112 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "Convert the 'temperature' column from Celsius to Fahrenheit using the formula (C * 9/5) + 32. Save only the date and the new 'temperature_f' column.",
+            "hasPart": [
+                {
+                    "@id": "temp_fahrenheit_real.csv"
+                }
+            ],
+            "identifier": "https://github.com/jbrownlee/Datasets",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "unit_conversion"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 7 (OUTPUT) - unit_conversion"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"source_unit\": \"Celsius\", \"target_unit\": \"Fahrenheit\"}",
+            "name": "climatology / unit_conversion",
+            "url": "https://github.com/jbrownlee/Datasets"
+        },
+        {
+            "@id": "temp_fahrenheit_real.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temperature_f"
+            ],
+            "contentSize": 164,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "temp_fahrenheit_real.csv",
+            "numericColumns": [
+                "temperature_f"
+            ],
+            "rowCount": 8,
+            "variableMeasured": [
+                "date",
+                "temperature_f"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-temp_celsius_raw.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "temp_celsius_raw.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Convert the 'temperature' column from Celsius to Fahrenheit using the formula (C * 9/5) + 32. Save only the date and the new 'temperature_f' column.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-temp_celsius_raw.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "temp_fahrenheit_real.csv"
+                }
+            ]
+        }
+    ]
+}

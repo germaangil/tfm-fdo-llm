@@ -1,0 +1,11 @@
+method,number,orbital_period,mass,distance,year
+Imaging,1,318280.0,,7.69,2008
+Eclipse Timing Variations,1,10220.0,6.05,,2009
+Imaging,1,6000.0,,19.28,2008
+Radial Velocity,1,5501.0,10.39,29.2,2012
+Radial Velocity,5,4909.0,3.53,12.53,2002
+Radial Velocity,1,3383.0,3.15,51.36,2002
+Eclipse Timing Variations,1,2900.0,,,2011
+Radial Velocity,1,2443.0,2.54,54.92,2009
+Radial Velocity,1,2288.0,0.82,12.12,2009
+Radial Velocity,1,1845.0,0.91,8.77,2006

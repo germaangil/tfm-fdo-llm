@@ -1,0 +1,80 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Add a column 'bill_quartile' assigning each row to a quartile of 'total_bill' using pandas.qcut with q=4 and labels ['Q1','Q2','Q3','Q4'].",
+            "hasPart": [
+                {
+                    "@id": "tips_qcut_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1201/b19708",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "hospitality",
+                "quantile_binning"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 47 (INPUT) - quantile_binning"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"op\": \"qcut\", \"q\": 4}",
+            "name": "hospitality / quantile_binning",
+            "url": "https://doi.org/10.1201/b19708"
+        },
+        {
+            "@id": "tips_qcut_input.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 2,
+            "columnNames": [
+                "total_bill",
+                "tip"
+            ],
+            "contentSize": 468,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "tips_qcut_input.csv",
+            "numericColumns": [
+                "total_bill",
+                "tip"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "total_bill",
+                "tip"
+            ]
+        }
+    ]
+}

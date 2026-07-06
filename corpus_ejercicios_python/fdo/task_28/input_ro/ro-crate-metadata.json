@@ -1,0 +1,93 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Keep only the rows whose 'method' column equals 'Transit'.",
+            "hasPart": [
+                {
+                    "@id": "planets_filter_input.csv"
+                }
+            ],
+            "identifier": "https://exoplanetarchive.ipac.caltech.edu/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "astronomy",
+                "filtering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 28 (INPUT) - filtering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"filter_value\": \"Transit\"}",
+            "name": "astronomy / filtering",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/"
+        },
+        {
+            "@id": "planets_filter_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "method"
+            ],
+            "columnCount": 6,
+            "columnNames": [
+                "method",
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ],
+            "contentSize": 1525,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": true,
+            "name": "planets_filter_input.csv",
+            "numericColumns": [
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "method",
+                "number",
+                "orbital_period",
+                "mass",
+                "distance",
+                "year"
+            ]
+        }
+    ]
+}

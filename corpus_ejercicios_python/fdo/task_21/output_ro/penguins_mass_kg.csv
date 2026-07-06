@@ -1,0 +1,13 @@
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,body_mass_kg
+Gentoo,Biscoe,42.0,13.5,210.0,4150.0,FEMALE,4.15
+Adelie,Dream,39.7,17.9,193.0,4250.0,MALE,4.25
+Gentoo,Biscoe,55.1,16.0,230.0,5850.0,MALE,5.85
+Gentoo,Biscoe,49.5,16.1,224.0,5650.0,MALE,5.65
+Adelie,Dream,38.1,17.6,187.0,3425.0,FEMALE,3.425
+Adelie,Torgersen,42.1,19.1,195.0,4000.0,MALE,4.0
+Gentoo,Biscoe,45.7,13.9,214.0,4400.0,FEMALE,4.4
+Gentoo,Biscoe,46.1,15.1,215.0,5100.0,MALE,5.1
+Adelie,Biscoe,38.6,17.2,199.0,3750.0,FEMALE,3.75
+Adelie,Biscoe,38.1,16.5,198.0,3825.0,FEMALE,3.825
+Adelie,Torgersen,37.7,19.8,198.0,3500.0,MALE,3.5
+Adelie,Biscoe,35.3,18.9,187.0,3800.0,FEMALE,3.8

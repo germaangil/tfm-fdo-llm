@@ -1,0 +1,84 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Group by 'origin' and compute the mean 'mpg' per origin. Output columns: origin, mpg.",
+            "hasPart": [
+                {
+                    "@id": "mpg_agg_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C5859H",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "automotive",
+                "aggregation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 33 (INPUT) - aggregation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Auto MPG (UCI)\"}",
+            "name": "automotive / aggregation",
+            "url": "https://doi.org/10.24432/C5859H"
+        },
+        {
+            "@id": "mpg_agg_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "origin",
+                "name"
+            ],
+            "columnCount": 3,
+            "columnNames": [
+                "mpg",
+                "origin",
+                "name"
+            ],
+            "contentSize": 1182,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "mpg_agg_input.csv",
+            "numericColumns": [
+                "mpg"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "mpg",
+                "origin",
+                "name"
+            ]
+        }
+    ]
+}

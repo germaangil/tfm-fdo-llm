@@ -1,0 +1,112 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "The input time series contains missing values (NaN) in the telemetry data. Impute these gaps using standard linear interpolation.",
+            "hasPart": [
+                {
+                    "@id": "noaa_interpolated_telemetry.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "interpolation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 8 (OUTPUT) - interpolation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"method\": \"linear\"}",
+            "name": "climatology / interpolation",
+            "url": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2"
+        },
+        {
+            "@id": "noaa_interpolated_telemetry.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temperature_k"
+            ],
+            "contentSize": 201,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "noaa_interpolated_telemetry.csv",
+            "numericColumns": [
+                "temperature_k"
+            ],
+            "rowCount": 6,
+            "variableMeasured": [
+                "date",
+                "temperature_k"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-noaa_missing_telemetry.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "noaa_missing_telemetry.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "The input time series contains missing values (NaN) in the telemetry data. Impute these gaps using standard linear interpolation.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-noaa_missing_telemetry.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "noaa_interpolated_telemetry.csv"
+                }
+            ]
+        }
+    ]
+}

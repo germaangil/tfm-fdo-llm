@@ -1,0 +1,90 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Keep only the rows whose 'species' column equals 'setosa'.",
+            "hasPart": [
+                {
+                    "@id": "iris_filter_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C56C76",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "biology",
+                "filtering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 19 (INPUT) - filtering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"filter_value\": \"setosa\"}",
+            "name": "biology / filtering",
+            "url": "https://doi.org/10.24432/C56C76"
+        },
+        {
+            "@id": "iris_filter_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "species"
+            ],
+            "columnCount": 5,
+            "columnNames": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width",
+                "species"
+            ],
+            "contentSize": 1113,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "iris_filter_input.csv",
+            "numericColumns": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "sepal_length",
+                "sepal_width",
+                "petal_length",
+                "petal_width",
+                "species"
+            ]
+        }
+    ]
+}

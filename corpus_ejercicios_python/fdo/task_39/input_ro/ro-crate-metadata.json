@@ -1,0 +1,81 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Aggregate the CO2 time series to annual (calendar-year) means. Output columns: year, co2.",
+            "hasPart": [
+                {
+                    "@id": "co2_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.3334/CDIAC/atg.035",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "atmospheric",
+                "resample"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 39 (INPUT) - resample"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Mauna Loa CO2 (Scripps/NOAA)\"}",
+            "name": "atmospheric / resample",
+            "url": "https://doi.org/10.3334/CDIAC/atg.035"
+        },
+        {
+            "@id": "co2_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "co2"
+            ],
+            "contentSize": 2170,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "co2_input.csv",
+            "numericColumns": [
+                "co2"
+            ],
+            "rowCount": 120,
+            "variableMeasured": [
+                "date",
+                "co2"
+            ]
+        }
+    ]
+}

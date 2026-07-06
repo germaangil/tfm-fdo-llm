@@ -1,0 +1,84 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "One-hot encode the 'origin' column into integer 0/1 indicator columns named 'origin_<value>' (drop the original 'origin'). Keep the other columns.",
+            "hasPart": [
+                {
+                    "@id": "mpg_onehot_input.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.24432/C5859H",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "automotive",
+                "one_hot"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 46 (INPUT) - one_hot"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"op\": \"one_hot\"}",
+            "name": "automotive / one_hot",
+            "url": "https://doi.org/10.24432/C5859H"
+        },
+        {
+            "@id": "mpg_onehot_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "name",
+                "origin"
+            ],
+            "columnCount": 3,
+            "columnNames": [
+                "name",
+                "origin",
+                "mpg"
+            ],
+            "contentSize": 608,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "mpg_onehot_input.csv",
+            "numericColumns": [
+                "mpg"
+            ],
+            "rowCount": 20,
+            "variableMeasured": [
+                "name",
+                "origin",
+                "mpg"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,120 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Add a column 'target_minmax' with the min-max normalization of the 'target' column: (x - min) / (max - min), using the min and max of that column.",
+            "hasPart": [
+                {
+                    "@id": "diabetes_norm.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.1214/009053604000000067",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "health",
+                "normalization"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 23 (OUTPUT) - normalization"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Diabetes (Efron et al. 2004, scikit-learn)\", \"op\": \"minmax\"}",
+            "name": "health / normalization",
+            "url": "https://doi.org/10.1214/009053604000000067"
+        },
+        {
+            "@id": "diabetes_norm.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 5,
+            "columnNames": [
+                "age",
+                "bmi",
+                "bp",
+                "target",
+                "target_minmax"
+            ],
+            "contentSize": 1769,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "diabetes_norm.csv",
+            "numericColumns": [
+                "age",
+                "bmi",
+                "bp",
+                "target",
+                "target_minmax"
+            ],
+            "rowCount": 20,
+            "variableMeasured": [
+                "age",
+                "bmi",
+                "bp",
+                "target",
+                "target_minmax"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-diabetes_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "diabetes_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Add a column 'target_minmax' with the min-max normalization of the 'target' column: (x - min) / (max - min), using the min and max of that column.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-diabetes_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "diabetes_norm.csv"
+                }
+            ]
+        }
+    ]
+}

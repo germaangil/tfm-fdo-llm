@@ -1,0 +1,51 @@
+import pandas as pd
+import numpy as np
+
+# Read input data
+df = pd.read_csv('temp_dates_input.csv')
+
+# Convert to desired output format
+df = df.assign(year=df['date'].dt.year,
+               month=df['date'].dt.month,
+               day=df['date'].dt.day)
+df = df.assign(date=pd.to_datetime(df['date']))
+df = df.assign(temperature=df['temperature'])
+df = df.assign(temperature=df['temperature'].astype(float))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature=df['temperature'].astype(str))
+df = df.assign(temperature=df['temperature'].astype(int))
+df = df.assign(temperature

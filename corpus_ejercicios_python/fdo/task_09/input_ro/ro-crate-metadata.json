@@ -1,0 +1,107 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:39+00:00",
+            "description": "Perform an inner relational join between 'world_gdp_names.csv' and 'world_gdp_codes.csv' using 'code' as the shared common key.",
+            "hasPart": [
+                {
+                    "@id": "world_gdp_names.csv"
+                },
+                {
+                    "@id": "world_gdp_codes.csv"
+                }
+            ],
+            "identifier": "https://data.worldbank.org/",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "macroeconomics",
+                "dataset_union"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 9 (INPUT) - dataset_union"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"join_key\": \"code\", \"join_type\": \"inner\"}",
+            "name": "macroeconomics / dataset_union",
+            "url": "https://data.worldbank.org/"
+        },
+        {
+            "@id": "world_gdp_names.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "code",
+                "country_name"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "code",
+                "country_name"
+            ],
+            "contentSize": 108,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "world_gdp_names.csv",
+            "numericColumns": [],
+            "rowCount": 5,
+            "variableMeasured": [
+                "code",
+                "country_name"
+            ]
+        },
+        {
+            "@id": "world_gdp_codes.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "code"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "code",
+                "gdp_value"
+            ],
+            "contentSize": 128,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "world_gdp_codes.csv",
+            "numericColumns": [
+                "gdp_value"
+            ],
+            "rowCount": 5,
+            "variableMeasured": [
+                "code",
+                "gdp_value"
+            ]
+        }
+    ]
+}

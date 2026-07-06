@@ -1,0 +1,21 @@
+# Dependencias para generar el corpus (generar_corpus.ipynb) y verificarlo
+# (verify_corpus.py), y para la comparacion multiformato de evallib.py.
+# Entorno: local, CPU. (Los notebooks de evaluacion de LLMs instalan aparte
+# transformers/accelerate/bitsandbytes/torch en Google Colab con GPU.)
+pandas
+numpy
+xarray
+zarr
+rioxarray
+geopandas
+shapely
+netcdf4
+rasterio
+rocrate
+pyarrow
+pooch
+country_converter
+scikit-learn
+statsmodels
+vega_datasets
+openpyxl

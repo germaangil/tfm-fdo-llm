@@ -1,0 +1,127 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Drop every row that contains at least one missing value (NaN).",
+            "hasPart": [
+                {
+                    "@id": "penguins_clean.csv"
+                }
+            ],
+            "identifier": "https://doi.org/10.5281/zenodo.3960218",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "ecology",
+                "cleaning"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 20 (OUTPUT) - cleaning"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Palmer Penguins\"}",
+            "name": "ecology / cleaning",
+            "url": "https://doi.org/10.5281/zenodo.3960218"
+        },
+        {
+            "@id": "penguins_clean.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "species",
+                "island",
+                "sex"
+            ],
+            "columnCount": 7,
+            "columnNames": [
+                "species",
+                "island",
+                "bill_length_mm",
+                "bill_depth_mm",
+                "flipper_length_mm",
+                "body_mass_g",
+                "sex"
+            ],
+            "contentSize": 664,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "penguins_clean.csv",
+            "numericColumns": [
+                "bill_length_mm",
+                "bill_depth_mm",
+                "flipper_length_mm",
+                "body_mass_g"
+            ],
+            "rowCount": 13,
+            "variableMeasured": [
+                "species",
+                "island",
+                "bill_length_mm",
+                "bill_depth_mm",
+                "flipper_length_mm",
+                "body_mass_g",
+                "sex"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-penguins_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "penguins_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Drop every row that contains at least one missing value (NaN).",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-penguins_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "penguins_clean.csv"
+                }
+            ]
+        }
+    ]
+}

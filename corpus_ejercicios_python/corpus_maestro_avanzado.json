@@ -1,0 +1,1127 @@
+[
+    {
+        "id": 0,
+        "domain": "climatology",
+        "category": "format_conversion",
+        "source_format": "NetCDF (.nc)",
+        "target_format": "Zarr (.zarr)",
+        "prompt_desc": "Convert the input multidimensional NetCDF climate file (NOAA NCEP Reanalysis) into an optimized cloud-native Zarr data store. Preserve all coordinates and variables.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "data_provider": "NOAA",
+                "variable": "air_temperature"
+            }
+        },
+        "input_file_paths": [
+            "inputs/noaa_air_grid.nc"
+        ],
+        "input_file_path": "inputs/noaa_air_grid.nc",
+        "expected_output_file_path": "outputs/noaa_air_cube.zarr",
+        "input_ro_path": "fdo/task_00/input_ro",
+        "output_ro_path": "fdo/task_00/output_ro"
+    },
+    {
+        "id": 1,
+        "domain": "geospatial",
+        "category": "format_conversion",
+        "source_format": "NetCDF (.nc)",
+        "target_format": "GeoTIFF (.tif)",
+        "prompt_desc": "Extract the 'air' raster grid layer from the NOAA NetCDF file and save it as a georeferenced GeoTIFF image with CRS EPSG:4326.",
+        "fdo_structure": {
+            "pid": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "crs": "EPSG:4326"
+            }
+        },
+        "input_file_paths": [
+            "inputs/noaa_raster.nc"
+        ],
+        "input_file_path": "inputs/noaa_raster.nc",
+        "expected_output_file_path": "outputs/noaa_raster_output.tif",
+        "input_ro_path": "fdo/task_01/input_ro",
+        "output_ro_path": "fdo/task_01/output_ro"
+    },
+    {
+        "id": 2,
+        "domain": "geospatial_vector",
+        "category": "format_conversion",
+        "source_format": "Shapefile (.shp)",
+        "target_format": "GeoJSON (.geojson)",
+        "prompt_desc": "Load the ESRI Shapefile containing official world country boundaries and export it into a standard GeoJSON file.",
+        "fdo_structure": {
+            "pid": "https://github.com/johan/world.geo.json",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "crs": "EPSG:4326"
+            }
+        },
+        "input_file_paths": [
+            "inputs/world_countries.shp",
+            "inputs/world_countries.shx",
+            "inputs/world_countries.dbf",
+            "inputs/world_countries.prj",
+            "inputs/world_countries.cpg"
+        ],
+        "input_file_path": "inputs/world_countries.shp",
+        "expected_output_file_path": "outputs/world_countries.geojson",
+        "input_ro_path": "fdo/task_02/input_ro",
+        "output_ro_path": "fdo/task_02/output_ro"
+    },
+    {
+        "id": 3,
+        "domain": "climatology",
+        "category": "temporal_aggregation",
+        "source_format": "Daily CSV",
+        "target_format": "Monthly CSV",
+        "prompt_desc": "Aggregate the daily real temperature records into monthly averages.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "variable": "daily_min_temperature"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_diaria_real.csv"
+        ],
+        "input_file_path": "inputs/temp_diaria_real.csv",
+        "expected_output_file_path": "outputs/temp_mensual_real.csv",
+        "input_ro_path": "fdo/task_03/input_ro",
+        "output_ro_path": "fdo/task_03/output_ro"
+    },
+    {
+        "id": 4,
+        "domain": "climatology",
+        "category": "temporal_aggregation",
+        "source_format": "Monthly CSV",
+        "target_format": "Annual CSV",
+        "prompt_desc": "Downsample the monthly temperature climate series into annual buckets, calculating the yearly mean value.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "origin": "historical_series"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_mensual_input.csv"
+        ],
+        "input_file_path": "inputs/temp_mensual_input.csv",
+        "expected_output_file_path": "outputs/temp_anual_real.csv",
+        "input_ro_path": "fdo/task_04/input_ro",
+        "output_ro_path": "fdo/task_04/output_ro"
+    },
+    {
+        "id": 5,
+        "domain": "macroeconomics",
+        "category": "spatial_aggregation",
+        "source_format": "Country CSV",
+        "target_format": "Regional (continent) CSV",
+        "prompt_desc": "Aggregate country-level GDP statistics up to their continent (the 'region' column), summing 'gdp_value' for each region.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "metric": "GDP_by_continent",
+                "region_source": "country_converter ISO3->continent (Stadler 2017, JOSS)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/gdp_regiones_raw.csv"
+        ],
+        "input_file_path": "inputs/gdp_regiones_raw.csv",
+        "expected_output_file_path": "outputs/gdp_continentes_real.csv",
+        "input_ro_path": "fdo/task_05/input_ro",
+        "output_ro_path": "fdo/task_05/output_ro"
+    },
+    {
+        "id": 6,
+        "domain": "macroeconomics",
+        "category": "spatial_aggregation",
+        "source_format": "Country CSV",
+        "target_format": "Total CSV",
+        "prompt_desc": "Aggregate the country-level real GDP metrics from the World Bank dataset into a single total sum.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "year": 2016
+            }
+        },
+        "input_file_paths": [
+            "inputs/world_gdp_input.csv"
+        ],
+        "input_file_path": "inputs/world_gdp_input.csv",
+        "expected_output_file_path": "outputs/world_gdp_total.csv",
+        "input_ro_path": "fdo/task_06/input_ro",
+        "output_ro_path": "fdo/task_06/output_ro"
+    },
+    {
+        "id": 7,
+        "domain": "climatology",
+        "category": "unit_conversion",
+        "source_format": "Celsius CSV",
+        "target_format": "Fahrenheit CSV",
+        "prompt_desc": "Convert the 'temperature' column from Celsius to Fahrenheit using the formula (C * 9/5) + 32. Save only the date and the new 'temperature_f' column.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "source_unit": "Celsius",
+                "target_unit": "Fahrenheit"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_celsius_raw.csv"
+        ],
+        "input_file_path": "inputs/temp_celsius_raw.csv",
+        "expected_output_file_path": "outputs/temp_fahrenheit_real.csv",
+        "input_ro_path": "fdo/task_07/input_ro",
+        "output_ro_path": "fdo/task_07/output_ro"
+    },
+    {
+        "id": 8,
+        "domain": "climatology",
+        "category": "interpolation",
+        "source_format": "Missing Values CSV",
+        "target_format": "Clean Continuous CSV",
+        "prompt_desc": "The input time series contains missing values (NaN) in the telemetry data. Impute these gaps using standard linear interpolation.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "method": "linear"
+            }
+        },
+        "input_file_paths": [
+            "inputs/noaa_missing_telemetry.csv"
+        ],
+        "input_file_path": "inputs/noaa_missing_telemetry.csv",
+        "expected_output_file_path": "outputs/noaa_interpolated_telemetry.csv",
+        "input_ro_path": "fdo/task_08/input_ro",
+        "output_ro_path": "fdo/task_08/output_ro"
+    },
+    {
+        "id": 9,
+        "domain": "macroeconomics",
+        "category": "dataset_union",
+        "source_format": "Multiple Input CSVs",
+        "target_format": "Single Merged CSV",
+        "prompt_desc": "Perform an inner relational join between 'world_gdp_names.csv' and 'world_gdp_codes.csv' using 'code' as the shared common key.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "join_key": "code",
+                "join_type": "inner"
+            }
+        },
+        "input_file_paths": [
+            "inputs/world_gdp_names.csv",
+            "inputs/world_gdp_codes.csv"
+        ],
+        "input_file_path": "inputs/world_gdp_names.csv",
+        "expected_output_file_path": "outputs/world_gdp_merged.csv",
+        "input_ro_path": "fdo/task_09/input_ro",
+        "output_ro_path": "fdo/task_09/output_ro"
+    },
+    {
+        "id": 10,
+        "domain": "macroeconomics",
+        "category": "filtering",
+        "source_format": "Country CSV",
+        "target_format": "Filtered CSV",
+        "prompt_desc": "Keep only the rows whose 'gdp_usd' value is strictly greater than the median of the 'gdp_usd' column.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "operation": "filter_above_median"
+            }
+        },
+        "input_file_paths": [
+            "inputs/gdp_filter_input.csv"
+        ],
+        "input_file_path": "inputs/gdp_filter_input.csv",
+        "expected_output_file_path": "outputs/gdp_filter_output.csv",
+        "input_ro_path": "fdo/task_10/input_ro",
+        "output_ro_path": "fdo/task_10/output_ro"
+    },
+    {
+        "id": 11,
+        "domain": "macroeconomics",
+        "category": "ranking",
+        "source_format": "Country CSV",
+        "target_format": "Top-N CSV",
+        "prompt_desc": "Sort the countries by 'gdp_usd' in descending order and keep only the top 5 rows.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "operation": "top_n",
+                "n": 5
+            }
+        },
+        "input_file_paths": [
+            "inputs/gdp_ranking_input.csv"
+        ],
+        "input_file_path": "inputs/gdp_ranking_input.csv",
+        "expected_output_file_path": "outputs/gdp_top5_output.csv",
+        "input_ro_path": "fdo/task_11/input_ro",
+        "output_ro_path": "fdo/task_11/output_ro"
+    },
+    {
+        "id": 12,
+        "domain": "climatology",
+        "category": "feature_extraction",
+        "source_format": "Date CSV",
+        "target_format": "CSV with date parts",
+        "prompt_desc": "Parse the 'date' column and add three integer columns 'year', 'month' and 'day' extracted from it. Keep the original columns.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "operation": "date_feature_extraction"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_dates_input.csv"
+        ],
+        "input_file_path": "inputs/temp_dates_input.csv",
+        "expected_output_file_path": "outputs/temp_dates_features.csv",
+        "input_ro_path": "fdo/task_12/input_ro",
+        "output_ro_path": "fdo/task_12/output_ro"
+    },
+    {
+        "id": 13,
+        "domain": "climatology",
+        "category": "unit_conversion",
+        "source_format": "Celsius CSV",
+        "target_format": "Kelvin CSV",
+        "prompt_desc": "Convert the 'temperature' column from Celsius to Kelvin (K = C + 273.15). Save only the date and the new 'temperature_k' column.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "source_unit": "Celsius",
+                "target_unit": "Kelvin"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_celsius_k_input.csv"
+        ],
+        "input_file_path": "inputs/temp_celsius_k_input.csv",
+        "expected_output_file_path": "outputs/temp_kelvin_output.csv",
+        "input_ro_path": "fdo/task_13/input_ro",
+        "output_ro_path": "fdo/task_13/output_ro"
+    },
+    {
+        "id": 14,
+        "domain": "climatology",
+        "category": "rolling_window",
+        "source_format": "Daily CSV",
+        "target_format": "CSV with rolling mean",
+        "prompt_desc": "Add a column 'rolling_mean_7' with the 7-period simple moving average of the 'temperature' column (leading values are NaN).",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "window": 7
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_rolling_input.csv"
+        ],
+        "input_file_path": "inputs/temp_rolling_input.csv",
+        "expected_output_file_path": "outputs/temp_rolling_output.csv",
+        "input_ro_path": "fdo/task_14/input_ro",
+        "output_ro_path": "fdo/task_14/output_ro"
+    },
+    {
+        "id": 15,
+        "domain": "climatology",
+        "category": "multi_aggregation",
+        "source_format": "Daily CSV",
+        "target_format": "Monthly min/max CSV",
+        "prompt_desc": "Group the daily temperatures by month and compute both the minimum and maximum temperature per month, producing columns 'min' and 'max'.",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "aggregations": [
+                    "min",
+                    "max"
+                ]
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_minmax_input.csv"
+        ],
+        "input_file_path": "inputs/temp_minmax_input.csv",
+        "expected_output_file_path": "outputs/temp_minmax_output.csv",
+        "input_ro_path": "fdo/task_15/input_ro",
+        "output_ro_path": "fdo/task_15/output_ro"
+    },
+    {
+        "id": 16,
+        "domain": "data_engineering",
+        "category": "format_conversion",
+        "source_format": "CSV",
+        "target_format": "JSON (records)",
+        "prompt_desc": "Read the CSV and export it as a JSON array of row objects (orient='records').",
+        "fdo_structure": {
+            "pid": "https://github.com/jbrownlee/Datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "json_orient": "records"
+            }
+        },
+        "input_file_paths": [
+            "inputs/temp_to_json_input.csv"
+        ],
+        "input_file_path": "inputs/temp_to_json_input.csv",
+        "expected_output_file_path": "outputs/temp_records.json",
+        "input_ro_path": "fdo/task_16/input_ro",
+        "output_ro_path": "fdo/task_16/output_ro"
+    },
+    {
+        "id": 17,
+        "domain": "data_engineering",
+        "category": "format_conversion",
+        "source_format": "CSV",
+        "target_format": "Parquet (.parquet)",
+        "prompt_desc": "Read the CSV and write it out as an Apache Parquet file, preserving columns and dtypes, without the index.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "target": "parquet"
+            }
+        },
+        "input_file_paths": [
+            "inputs/gdp_to_parquet_input.csv"
+        ],
+        "input_file_path": "inputs/gdp_to_parquet_input.csv",
+        "expected_output_file_path": "outputs/gdp_output.parquet",
+        "input_ro_path": "fdo/task_17/input_ro",
+        "output_ro_path": "fdo/task_17/output_ro"
+    },
+    {
+        "id": 18,
+        "domain": "biology",
+        "category": "aggregation",
+        "source_format": "Iris CSV",
+        "target_format": "Per-species means CSV",
+        "prompt_desc": "Group the Iris measurements by 'species' and compute the mean of every numeric column per species.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C56C76",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Fisher Iris (UCI ML Repository)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/iris_input.csv"
+        ],
+        "input_file_path": "inputs/iris_input.csv",
+        "expected_output_file_path": "outputs/iris_species_means.csv",
+        "input_ro_path": "fdo/task_18/input_ro",
+        "output_ro_path": "fdo/task_18/output_ro"
+    },
+    {
+        "id": 19,
+        "domain": "biology",
+        "category": "filtering",
+        "source_format": "Iris CSV",
+        "target_format": "Filtered CSV",
+        "prompt_desc": "Keep only the rows whose 'species' column equals 'setosa'.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C56C76",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "filter_value": "setosa"
+            }
+        },
+        "input_file_paths": [
+            "inputs/iris_filter_input.csv"
+        ],
+        "input_file_path": "inputs/iris_filter_input.csv",
+        "expected_output_file_path": "outputs/iris_setosa.csv",
+        "input_ro_path": "fdo/task_19/input_ro",
+        "output_ro_path": "fdo/task_19/output_ro"
+    },
+    {
+        "id": 20,
+        "domain": "ecology",
+        "category": "cleaning",
+        "source_format": "Penguins CSV",
+        "target_format": "Clean CSV",
+        "prompt_desc": "Drop every row that contains at least one missing value (NaN).",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.5281/zenodo.3960218",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Palmer Penguins"
+            }
+        },
+        "input_file_paths": [
+            "inputs/penguins_input.csv"
+        ],
+        "input_file_path": "inputs/penguins_input.csv",
+        "expected_output_file_path": "outputs/penguins_clean.csv",
+        "input_ro_path": "fdo/task_20/input_ro",
+        "output_ro_path": "fdo/task_20/output_ro"
+    },
+    {
+        "id": 21,
+        "domain": "ecology",
+        "category": "unit_conversion",
+        "source_format": "Penguins CSV",
+        "target_format": "CSV with kg column",
+        "prompt_desc": "Add a column 'body_mass_kg' equal to 'body_mass_g' divided by 1000. Keep all original columns.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.5281/zenodo.3960218",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "source_unit": "g",
+                "target_unit": "kg"
+            }
+        },
+        "input_file_paths": [
+            "inputs/penguins_mass_input.csv"
+        ],
+        "input_file_path": "inputs/penguins_mass_input.csv",
+        "expected_output_file_path": "outputs/penguins_mass_kg.csv",
+        "input_ro_path": "fdo/task_21/input_ro",
+        "output_ro_path": "fdo/task_21/output_ro"
+    },
+    {
+        "id": 22,
+        "domain": "transportation",
+        "category": "reshape",
+        "source_format": "Long CSV",
+        "target_format": "Wide CSV (pivot)",
+        "prompt_desc": "Pivot the long table (year, month, passengers) into a wide table with one row per 'year' and one column per 'month', using 'passengers' as values.",
+        "fdo_structure": {
+            "pid": "https://www.kaggle.com/datasets/rakannimer/air-passengers",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "reshape": "long_to_wide"
+            }
+        },
+        "input_file_paths": [
+            "inputs/airpassengers_input.csv"
+        ],
+        "input_file_path": "inputs/airpassengers_input.csv",
+        "expected_output_file_path": "outputs/airpassengers_wide.csv",
+        "input_ro_path": "fdo/task_22/input_ro",
+        "output_ro_path": "fdo/task_22/output_ro"
+    },
+    {
+        "id": 23,
+        "domain": "health",
+        "category": "normalization",
+        "source_format": "CSV",
+        "target_format": "CSV with normalized column",
+        "prompt_desc": "Add a column 'target_minmax' with the min-max normalization of the 'target' column: (x - min) / (max - min), using the min and max of that column.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1214/009053604000000067",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Diabetes (Efron et al. 2004, scikit-learn)",
+                "op": "minmax"
+            }
+        },
+        "input_file_paths": [
+            "inputs/diabetes_input.csv"
+        ],
+        "input_file_path": "inputs/diabetes_input.csv",
+        "expected_output_file_path": "outputs/diabetes_norm.csv",
+        "input_ro_path": "fdo/task_23/input_ro",
+        "output_ro_path": "fdo/task_23/output_ro"
+    },
+    {
+        "id": 24,
+        "domain": "health",
+        "category": "descriptive_stats",
+        "source_format": "CSV",
+        "target_format": "Summary stats CSV",
+        "prompt_desc": "For each column compute its mean, standard deviation (sample, ddof=1), minimum and maximum. Output one row per input column with columns: column, mean, std, min, max.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5DW2B",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Breast Cancer Wisconsin (UCI)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/bcancer_input.csv"
+        ],
+        "input_file_path": "inputs/bcancer_input.csv",
+        "expected_output_file_path": "outputs/bcancer_stats.csv",
+        "input_ro_path": "fdo/task_24/input_ro",
+        "output_ro_path": "fdo/task_24/output_ro"
+    },
+    {
+        "id": 25,
+        "domain": "chemistry",
+        "category": "correlation",
+        "source_format": "CSV",
+        "target_format": "Correlation matrix CSV",
+        "prompt_desc": "Compute the Pearson correlation matrix of all columns. Output it with a 'feature' column (the row labels) plus one column per feature.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5PC7J",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Wine (UCI)",
+                "method": "pearson"
+            }
+        },
+        "input_file_paths": [
+            "inputs/wine_input.csv"
+        ],
+        "input_file_path": "inputs/wine_input.csv",
+        "expected_output_file_path": "outputs/wine_corr.csv",
+        "input_ro_path": "fdo/task_25/input_ro",
+        "output_ro_path": "fdo/task_25/output_ro"
+    },
+    {
+        "id": 26,
+        "domain": "physiology",
+        "category": "feature_engineering",
+        "source_format": "CSV",
+        "target_format": "CSV with ratio column",
+        "prompt_desc": "Add a column 'situps_per_pulse' equal to the 'Situps' column divided by the 'Pulse' column. Keep all original columns.",
+        "fdo_structure": {
+            "pid": "https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Linnerud (scikit-learn)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/linnerud_input.csv"
+        ],
+        "input_file_path": "inputs/linnerud_input.csv",
+        "expected_output_file_path": "outputs/linnerud_ratio.csv",
+        "input_ro_path": "fdo/task_26/input_ro",
+        "output_ro_path": "fdo/task_26/output_ro"
+    },
+    {
+        "id": 27,
+        "domain": "astronomy",
+        "category": "cleaning",
+        "source_format": "CSV",
+        "target_format": "Clean CSV",
+        "prompt_desc": "Drop the rows where the 'mass' column is missing (NaN). Keep all columns.",
+        "fdo_structure": {
+            "pid": "https://exoplanetarchive.ipac.caltech.edu/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Exoplanets (Open Exoplanet Catalogue)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/planets_clean_input.csv"
+        ],
+        "input_file_path": "inputs/planets_clean_input.csv",
+        "expected_output_file_path": "outputs/planets_clean.csv",
+        "input_ro_path": "fdo/task_27/input_ro",
+        "output_ro_path": "fdo/task_27/output_ro"
+    },
+    {
+        "id": 28,
+        "domain": "astronomy",
+        "category": "filtering",
+        "source_format": "CSV",
+        "target_format": "Filtered CSV",
+        "prompt_desc": "Keep only the rows whose 'method' column equals 'Transit'.",
+        "fdo_structure": {
+            "pid": "https://exoplanetarchive.ipac.caltech.edu/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "filter_value": "Transit"
+            }
+        },
+        "input_file_paths": [
+            "inputs/planets_filter_input.csv"
+        ],
+        "input_file_path": "inputs/planets_filter_input.csv",
+        "expected_output_file_path": "outputs/planets_transit.csv",
+        "input_ro_path": "fdo/task_28/input_ro",
+        "output_ro_path": "fdo/task_28/output_ro"
+    },
+    {
+        "id": 29,
+        "domain": "astronomy",
+        "category": "ranking",
+        "source_format": "CSV",
+        "target_format": "Top-N CSV",
+        "prompt_desc": "Sort the rows by 'orbital_period' in descending order and keep the top 10 rows.",
+        "fdo_structure": {
+            "pid": "https://exoplanetarchive.ipac.caltech.edu/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "top_n",
+                "n": 10
+            }
+        },
+        "input_file_paths": [
+            "inputs/planets_rank_input.csv"
+        ],
+        "input_file_path": "inputs/planets_rank_input.csv",
+        "expected_output_file_path": "outputs/planets_top10.csv",
+        "input_ro_path": "fdo/task_29/input_ro",
+        "output_ro_path": "fdo/task_29/output_ro"
+    },
+    {
+        "id": 30,
+        "domain": "hospitality",
+        "category": "aggregation",
+        "source_format": "CSV",
+        "target_format": "Grouped means CSV",
+        "prompt_desc": "Group by 'day' and compute the mean of the 'tip' column per day. Output columns: day, tip.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1201/b19708",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Tips (Bryant & Smith 1995)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/tips_agg_input.csv"
+        ],
+        "input_file_path": "inputs/tips_agg_input.csv",
+        "expected_output_file_path": "outputs/tips_by_day.csv",
+        "input_ro_path": "fdo/task_30/input_ro",
+        "output_ro_path": "fdo/task_30/output_ro"
+    },
+    {
+        "id": 31,
+        "domain": "hospitality",
+        "category": "feature_engineering",
+        "source_format": "CSV",
+        "target_format": "CSV with ratio column",
+        "prompt_desc": "Add a column 'tip_pct' equal to 'tip' divided by 'total_bill'. Keep all original columns.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1201/b19708",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "ratio"
+            }
+        },
+        "input_file_paths": [
+            "inputs/tips_ratio_input.csv"
+        ],
+        "input_file_path": "inputs/tips_ratio_input.csv",
+        "expected_output_file_path": "outputs/tips_pct.csv",
+        "input_ro_path": "fdo/task_31/input_ro",
+        "output_ro_path": "fdo/task_31/output_ro"
+    },
+    {
+        "id": 32,
+        "domain": "hospitality",
+        "category": "pivot_table",
+        "source_format": "CSV",
+        "target_format": "Pivot table CSV",
+        "prompt_desc": "Build a pivot table with the mean of 'tip', using 'day' as rows and 'time' as columns. Reset the index so 'day' is a column.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1201/b19708",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "agg": "mean"
+            }
+        },
+        "input_file_paths": [
+            "inputs/tips_pivot_input.csv"
+        ],
+        "input_file_path": "inputs/tips_pivot_input.csv",
+        "expected_output_file_path": "outputs/tips_pivot.csv",
+        "input_ro_path": "fdo/task_32/input_ro",
+        "output_ro_path": "fdo/task_32/output_ro"
+    },
+    {
+        "id": 33,
+        "domain": "automotive",
+        "category": "aggregation",
+        "source_format": "CSV",
+        "target_format": "Grouped means CSV",
+        "prompt_desc": "Group by 'origin' and compute the mean 'mpg' per origin. Output columns: origin, mpg.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5859H",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Auto MPG (UCI)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/mpg_agg_input.csv"
+        ],
+        "input_file_path": "inputs/mpg_agg_input.csv",
+        "expected_output_file_path": "outputs/mpg_by_origin.csv",
+        "input_ro_path": "fdo/task_33/input_ro",
+        "output_ro_path": "fdo/task_33/output_ro"
+    },
+    {
+        "id": 34,
+        "domain": "automotive",
+        "category": "binning",
+        "source_format": "CSV",
+        "target_format": "CSV with category column",
+        "prompt_desc": "Add a column 'hp_category' by binning 'horsepower' with the edges [0, 75, 150, 300] and labels ['low','medium','high'] (right-inclusive intervals, as pandas.cut default).",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5859H",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "bins": [
+                    0,
+                    75,
+                    150,
+                    300
+                ]
+            }
+        },
+        "input_file_paths": [
+            "inputs/mpg_bin_input.csv"
+        ],
+        "input_file_path": "inputs/mpg_bin_input.csv",
+        "expected_output_file_path": "outputs/mpg_hp_bins.csv",
+        "input_ro_path": "fdo/task_34/input_ro",
+        "output_ro_path": "fdo/task_34/output_ro"
+    },
+    {
+        "id": 35,
+        "domain": "automotive",
+        "category": "cleaning",
+        "source_format": "CSV",
+        "target_format": "Clean CSV",
+        "prompt_desc": "Drop rows where 'horsepower' is missing (NaN) and cast the 'horsepower' column to integer. Keep all columns.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5859H",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "dropna+cast"
+            }
+        },
+        "input_file_paths": [
+            "inputs/mpg_clean_input.csv"
+        ],
+        "input_file_path": "inputs/mpg_clean_input.csv",
+        "expected_output_file_path": "outputs/mpg_clean.csv",
+        "input_ro_path": "fdo/task_35/input_ro",
+        "output_ro_path": "fdo/task_35/output_ro"
+    },
+    {
+        "id": 36,
+        "domain": "demographics",
+        "category": "crosstab",
+        "source_format": "CSV",
+        "target_format": "Crosstab CSV",
+        "prompt_desc": "Build a cross-tabulation (counts) of 'survived' (rows) by 'class' (columns). Reset the index so 'survived' is a column.",
+        "fdo_structure": {
+            "pid": "https://www.encyclopedia-titanica.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Titanic"
+            }
+        },
+        "input_file_paths": [
+            "inputs/titanic_ct_input.csv"
+        ],
+        "input_file_path": "inputs/titanic_ct_input.csv",
+        "expected_output_file_path": "outputs/titanic_crosstab.csv",
+        "input_ro_path": "fdo/task_36/input_ro",
+        "output_ro_path": "fdo/task_36/output_ro"
+    },
+    {
+        "id": 37,
+        "domain": "demographics",
+        "category": "groupby_rate",
+        "source_format": "CSV",
+        "target_format": "Group rate CSV",
+        "prompt_desc": "Group by 'sex' and compute the mean of 'survived' (the survival rate) per sex. Output columns: sex, survived.",
+        "fdo_structure": {
+            "pid": "https://www.encyclopedia-titanica.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "metric": "survival_rate"
+            }
+        },
+        "input_file_paths": [
+            "inputs/titanic_rate_input.csv"
+        ],
+        "input_file_path": "inputs/titanic_rate_input.csv",
+        "expected_output_file_path": "outputs/titanic_surv_by_sex.csv",
+        "input_ro_path": "fdo/task_37/input_ro",
+        "output_ro_path": "fdo/task_37/output_ro"
+    },
+    {
+        "id": 38,
+        "domain": "biology",
+        "category": "melt",
+        "source_format": "Wide CSV",
+        "target_format": "Long CSV (melt)",
+        "prompt_desc": "Melt the four measurement columns (sepal_length, sepal_width, petal_length, petal_width) into long format keeping 'species' as id, with a 'measurement' column and a 'value' column.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C56C76",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "reshape": "wide_to_long"
+            }
+        },
+        "input_file_paths": [
+            "inputs/iris_melt_input.csv"
+        ],
+        "input_file_path": "inputs/iris_melt_input.csv",
+        "expected_output_file_path": "outputs/iris_long.csv",
+        "input_ro_path": "fdo/task_38/input_ro",
+        "output_ro_path": "fdo/task_38/output_ro"
+    },
+    {
+        "id": 39,
+        "domain": "atmospheric",
+        "category": "resample",
+        "source_format": "CSV time series",
+        "target_format": "Annual mean CSV",
+        "prompt_desc": "Aggregate the CO2 time series to annual (calendar-year) means. Output columns: year, co2.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.3334/CDIAC/atg.035",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Mauna Loa CO2 (Scripps/NOAA)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/co2_input.csv"
+        ],
+        "input_file_path": "inputs/co2_input.csv",
+        "expected_output_file_path": "outputs/co2_annual.csv",
+        "input_ro_path": "fdo/task_39/input_ro",
+        "output_ro_path": "fdo/task_39/output_ro"
+    },
+    {
+        "id": 40,
+        "domain": "solar_physics",
+        "category": "diff",
+        "source_format": "CSV time series",
+        "target_format": "CSV with diff column",
+        "prompt_desc": "Add a column 'diff' with the year-over-year difference of 'SUNACTIVITY' (row minus previous row); the first value is NaN.",
+        "fdo_structure": {
+            "pid": "https://www.sidc.be/SILSO/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "dataset": "Sunspots (SIDC)"
+            }
+        },
+        "input_file_paths": [
+            "inputs/sunspots_input.csv"
+        ],
+        "input_file_path": "inputs/sunspots_input.csv",
+        "expected_output_file_path": "outputs/sunspots_diff.csv",
+        "input_ro_path": "fdo/task_40/input_ro",
+        "output_ro_path": "fdo/task_40/output_ro"
+    },
+    {
+        "id": 41,
+        "domain": "finance",
+        "category": "pct_change",
+        "source_format": "CSV time series",
+        "target_format": "CSV with pct_change column",
+        "prompt_desc": "Add a column 'pct_change' with the relative change of 'price' from the previous row: price_t/price_(t-1) - 1; the first value is NaN.",
+        "fdo_structure": {
+            "pid": "https://github.com/vega/vega-datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "symbol": "AAPL"
+            }
+        },
+        "input_file_paths": [
+            "inputs/stocks_input.csv"
+        ],
+        "input_file_path": "inputs/stocks_input.csv",
+        "expected_output_file_path": "outputs/stocks_pct.csv",
+        "input_ro_path": "fdo/task_41/input_ro",
+        "output_ro_path": "fdo/task_41/output_ro"
+    },
+    {
+        "id": 42,
+        "domain": "climatology",
+        "category": "fillna",
+        "source_format": "CSV with NaN",
+        "target_format": "Forward-filled CSV",
+        "prompt_desc": "The 'temp_max' column has missing values (NaN). Fill them using forward fill (propagate the last valid observation forward).",
+        "fdo_structure": {
+            "pid": "https://github.com/vega/vega-datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "method": "ffill"
+            }
+        },
+        "input_file_paths": [
+            "inputs/seattle_fill_input.csv"
+        ],
+        "input_file_path": "inputs/seattle_fill_input.csv",
+        "expected_output_file_path": "outputs/seattle_filled.csv",
+        "input_ro_path": "fdo/task_42/input_ro",
+        "output_ro_path": "fdo/task_42/output_ro"
+    },
+    {
+        "id": 43,
+        "domain": "energy",
+        "category": "cumulative",
+        "source_format": "CSV time series",
+        "target_format": "CSV with cumulative column",
+        "prompt_desc": "Add a column 'cumulative' with the cumulative sum of 'net_generation' (rows are ordered by 'year').",
+        "fdo_structure": {
+            "pid": "https://github.com/vega/vega-datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "cumsum"
+            }
+        },
+        "input_file_paths": [
+            "inputs/iowa_input.csv"
+        ],
+        "input_file_path": "inputs/iowa_input.csv",
+        "expected_output_file_path": "outputs/iowa_cumulative.csv",
+        "input_ro_path": "fdo/task_43/input_ro",
+        "output_ro_path": "fdo/task_43/output_ro"
+    },
+    {
+        "id": 44,
+        "domain": "demographics",
+        "category": "value_counts",
+        "source_format": "CSV",
+        "target_format": "Counts CSV",
+        "prompt_desc": "Count how many rows fall in each distinct value of the 'class' column. Output columns: class, count.",
+        "fdo_structure": {
+            "pid": "https://www.encyclopedia-titanica.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "value_counts"
+            }
+        },
+        "input_file_paths": [
+            "inputs/titanic_vc_input.csv"
+        ],
+        "input_file_path": "inputs/titanic_vc_input.csv",
+        "expected_output_file_path": "outputs/titanic_class_counts.csv",
+        "input_ro_path": "fdo/task_44/input_ro",
+        "output_ro_path": "fdo/task_44/output_ro"
+    },
+    {
+        "id": 45,
+        "domain": "economics",
+        "category": "log_transform",
+        "source_format": "CSV",
+        "target_format": "CSV with log column",
+        "prompt_desc": "Add a column 'log_pop' equal to the base-10 logarithm (log10) of the 'pop' column. Keep all original columns.",
+        "fdo_structure": {
+            "pid": "https://www.gapminder.org/data/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "transform": "log10"
+            }
+        },
+        "input_file_paths": [
+            "inputs/gapminder_input.csv"
+        ],
+        "input_file_path": "inputs/gapminder_input.csv",
+        "expected_output_file_path": "outputs/gapminder_logpop.csv",
+        "input_ro_path": "fdo/task_45/input_ro",
+        "output_ro_path": "fdo/task_45/output_ro"
+    },
+    {
+        "id": 46,
+        "domain": "automotive",
+        "category": "one_hot",
+        "source_format": "CSV",
+        "target_format": "One-hot CSV",
+        "prompt_desc": "One-hot encode the 'origin' column into integer 0/1 indicator columns named 'origin_<value>' (drop the original 'origin'). Keep the other columns.",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.24432/C5859H",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "one_hot"
+            }
+        },
+        "input_file_paths": [
+            "inputs/mpg_onehot_input.csv"
+        ],
+        "input_file_path": "inputs/mpg_onehot_input.csv",
+        "expected_output_file_path": "outputs/mpg_onehot.csv",
+        "input_ro_path": "fdo/task_46/input_ro",
+        "output_ro_path": "fdo/task_46/output_ro"
+    },
+    {
+        "id": 47,
+        "domain": "hospitality",
+        "category": "quantile_binning",
+        "source_format": "CSV",
+        "target_format": "CSV with quartile column",
+        "prompt_desc": "Add a column 'bill_quartile' assigning each row to a quartile of 'total_bill' using pandas.qcut with q=4 and labels ['Q1','Q2','Q3','Q4'].",
+        "fdo_structure": {
+            "pid": "https://doi.org/10.1201/b19708",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "qcut",
+                "q": 4
+            }
+        },
+        "input_file_paths": [
+            "inputs/tips_qcut_input.csv"
+        ],
+        "input_file_path": "inputs/tips_qcut_input.csv",
+        "expected_output_file_path": "outputs/tips_quartiles.csv",
+        "input_ro_path": "fdo/task_47/input_ro",
+        "output_ro_path": "fdo/task_47/output_ro"
+    },
+    {
+        "id": 48,
+        "domain": "climatology",
+        "category": "groupby_transform",
+        "source_format": "CSV",
+        "target_format": "CSV with centered column",
+        "prompt_desc": "Add a column 'temp_centered' equal to 'temp_max' minus the mean 'temp_max' of its calendar month (group-mean centering by month of 'date').",
+        "fdo_structure": {
+            "pid": "https://github.com/vega/vega-datasets",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "op": "group_center",
+                "by": "month"
+            }
+        },
+        "input_file_paths": [
+            "inputs/seattle_center_input.csv"
+        ],
+        "input_file_path": "inputs/seattle_center_input.csv",
+        "expected_output_file_path": "outputs/seattle_centered.csv",
+        "input_ro_path": "fdo/task_48/input_ro",
+        "output_ro_path": "fdo/task_48/output_ro"
+    },
+    {
+        "id": 49,
+        "domain": "data_engineering",
+        "category": "format_conversion",
+        "source_format": "CSV",
+        "target_format": "Excel (.xlsx)",
+        "prompt_desc": "Read the CSV and write it out as an Excel .xlsx file preserving columns and dtypes, without the index.",
+        "fdo_structure": {
+            "pid": "https://data.worldbank.org/",
+            "type": "https://schema.org/Dataset",
+            "metadata": {
+                "target": "xlsx"
+            }
+        },
+        "input_file_paths": [
+            "inputs/gdp_excel_input.csv"
+        ],
+        "input_file_path": "inputs/gdp_excel_input.csv",
+        "expected_output_file_path": "outputs/gdp_output.xlsx",
+        "input_ro_path": "fdo/task_49/input_ro",
+        "output_ro_path": "fdo/task_49/output_ro"
+    }
+]

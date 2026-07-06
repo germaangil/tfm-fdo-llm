@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Desglose de veredictos (sobre 50 tareas) por modelo y condici\'on: \emph{success} (ejecuta y el output coincide), \emph{wrong\_output} (ejecuta pero difiere) y \emph{exec\_error} (excepci\'on o no produce el fichero). N\'otese \texttt{base}$\cdot$\texttt{FDO} de Mistral-7B: 50 \emph{exec\_error} porque el modelo reproduce la metadata FAIR como c\'odigo y se trunca.}
+  \label{tab:veredictos}
+  \begin{tabular}{llccc}
+    \toprule
+    Modelo & Condici\'on & success & wrong\_output & exec\_error \\
+    \midrule
+    Qwen2.5-0.5B & base $\cdot$ DO & 3 & 25 & 22 \\
+     & base $\cdot$ FDO & 21 & 12 & 17 \\
+     & det $\cdot$ DO & 4 & 19 & 27 \\
+     & det $\cdot$ FDO & 14 & 15 & 21 \\
+    \midrule
+    Gemma-2-2B & base $\cdot$ DO & 16 & 22 & 12 \\
+     & base $\cdot$ FDO & 28 & 11 & 11 \\
+     & det $\cdot$ DO & 24 & 16 & 10 \\
+     & det $\cdot$ FDO & 29 & 11 & 10 \\
+    \midrule
+    Mistral-7B (4-bit) & base $\cdot$ DO & 9 & 13 & 28 \\
+     & base $\cdot$ FDO & 0 & 0 & 50 \\
+     & det $\cdot$ DO & 13 & 16 & 21 \\
+     & det $\cdot$ FDO & 17 & 10 & 23 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

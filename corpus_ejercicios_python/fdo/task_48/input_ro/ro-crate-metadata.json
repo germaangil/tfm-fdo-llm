@@ -1,0 +1,81 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:41+00:00",
+            "description": "Add a column 'temp_centered' equal to 'temp_max' minus the mean 'temp_max' of its calendar month (group-mean centering by month of 'date').",
+            "hasPart": [
+                {
+                    "@id": "seattle_center_input.csv"
+                }
+            ],
+            "identifier": "https://github.com/vega/vega-datasets",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "groupby_transform"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 48 (INPUT) - groupby_transform"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"op\": \"group_center\", \"by\": \"month\"}",
+            "name": "climatology / groupby_transform",
+            "url": "https://github.com/vega/vega-datasets"
+        },
+        {
+            "@id": "seattle_center_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temp_max"
+            ],
+            "contentSize": 690,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "seattle_center_input.csv",
+            "numericColumns": [
+                "temp_max"
+            ],
+            "rowCount": 40,
+            "variableMeasured": [
+                "date",
+                "temp_max"
+            ]
+        }
+    ]
+}

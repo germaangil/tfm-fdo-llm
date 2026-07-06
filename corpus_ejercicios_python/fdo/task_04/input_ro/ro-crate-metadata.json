@@ -1,0 +1,81 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:38+00:00",
+            "description": "Downsample the monthly temperature climate series into annual buckets, calculating the yearly mean value.",
+            "hasPart": [
+                {
+                    "@id": "temp_mensual_input.csv"
+                }
+            ],
+            "identifier": "https://github.com/jbrownlee/Datasets",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "climatology",
+                "temporal_aggregation"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 4 (INPUT) - temporal_aggregation"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"origin\": \"historical_series\"}",
+            "name": "climatology / temporal_aggregation",
+            "url": "https://github.com/jbrownlee/Datasets"
+        },
+        {
+            "@id": "temp_mensual_input.csv",
+            "@type": "File",
+            "categoricalColumns": [
+                "date"
+            ],
+            "columnCount": 2,
+            "columnNames": [
+                "date",
+                "temperature"
+            ],
+            "contentSize": 2569,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "temp_mensual_input.csv",
+            "numericColumns": [
+                "temperature"
+            ],
+            "rowCount": 120,
+            "variableMeasured": [
+                "date",
+                "temperature"
+            ]
+        }
+    ]
+}

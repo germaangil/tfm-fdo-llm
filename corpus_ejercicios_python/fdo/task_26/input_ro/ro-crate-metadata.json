@@ -1,0 +1,92 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Add a column 'situps_per_pulse' equal to the 'Situps' column divided by the 'Pulse' column. Keep all original columns.",
+            "hasPart": [
+                {
+                    "@id": "linnerud_input.csv"
+                }
+            ],
+            "identifier": "https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "physiology",
+                "feature_engineering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 26 (INPUT) - feature_engineering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Linnerud (scikit-learn)\"}",
+            "name": "physiology / feature_engineering",
+            "url": "https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset"
+        },
+        {
+            "@id": "linnerud_input.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 6,
+            "columnNames": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse"
+            ],
+            "contentSize": 530,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "linnerud_input.csv",
+            "numericColumns": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse"
+            ],
+            "rowCount": 15,
+            "variableMeasured": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse"
+            ]
+        }
+    ]
+}

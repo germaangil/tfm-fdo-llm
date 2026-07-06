@@ -1,0 +1,126 @@
+{
+    "@context": "https://w3id.org/ro/crate/1.2/context",
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "about": {
+                "@id": "#scientific-context"
+            },
+            "creator": {
+                "@id": "#author"
+            },
+            "datePublished": "2026-07-05T22:55:40+00:00",
+            "description": "Add a column 'situps_per_pulse' equal to the 'Situps' column divided by the 'Pulse' column. Keep all original columns.",
+            "hasPart": [
+                {
+                    "@id": "linnerud_ratio.csv"
+                }
+            ],
+            "identifier": "https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset",
+            "keywords": [
+                "FAIR Digital Objects",
+                "Research Object",
+                "LLM Benchmark",
+                "Code Generation",
+                "physiology",
+                "feature_engineering"
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "name": "Task 26 (OUTPUT) - feature_engineering"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "#author",
+            "@type": "Person",
+            "affiliation": "UPM",
+            "description": "Master student working on FAIR Digital Objects and LLM evaluation",
+            "name": "German"
+        },
+        {
+            "@id": "#scientific-context",
+            "@type": "Thing",
+            "description": "{\"dataset\": \"Linnerud (scikit-learn)\"}",
+            "name": "physiology / feature_engineering",
+            "url": "https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset"
+        },
+        {
+            "@id": "linnerud_ratio.csv",
+            "@type": "File",
+            "categoricalColumns": [],
+            "columnCount": 7,
+            "columnNames": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse",
+                "situps_per_pulse"
+            ],
+            "contentSize": 798,
+            "encodingFormat": "text/csv",
+            "hasMissingValues": false,
+            "name": "linnerud_ratio.csv",
+            "numericColumns": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse",
+                "situps_per_pulse"
+            ],
+            "rowCount": 15,
+            "variableMeasured": [
+                "Chins",
+                "Situps",
+                "Jumps",
+                "Weight",
+                "Waist",
+                "Pulse",
+                "situps_per_pulse"
+            ]
+        },
+        {
+            "@id": "#software",
+            "@type": "SoftwareApplication",
+            "name": "Python Scientific Data Stack",
+            "softwareRequirements": "pandas, numpy, xarray, geopandas, rioxarray, zarr, pyarrow"
+        },
+        {
+            "@id": "#input-linnerud_input.csv",
+            "@type": "File",
+            "encodingFormat": "text/csv",
+            "name": "linnerud_input.csv"
+        },
+        {
+            "@id": "#transformation",
+            "@type": "CreateAction",
+            "description": "Add a column 'situps_per_pulse' equal to the 'Situps' column divided by the 'Pulse' column. Keep all original columns.",
+            "instrument": {
+                "@id": "#software"
+            },
+            "name": "Scientific data transformation",
+            "object": [
+                {
+                    "@id": "#input-linnerud_input.csv"
+                }
+            ],
+            "result": [
+                {
+                    "@id": "linnerud_ratio.csv"
+                }
+            ]
+        }
+    ]
+}
