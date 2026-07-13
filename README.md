@@ -2,8 +2,8 @@
 
 Código y datos del Trabajo Fin de Máster que evalúa si los **modelos de lenguaje (LLMs)**
 generan mejor código en tareas científicas cotidianas cuando los datos de contexto se les
-entregan encapsulados como **FAIR Digital Objects (FDO)** —con el estándar **RO-Crate 1.1**—
-en lugar de como datos en crudo (**Digital Objects, DO**).
+entregan encapsulados como **FAIR Digital Objects (FDO)** —con **RO-Crate 1.1**— en lugar de
+como datos en crudo (**Digital Objects, DO**).
 
 **Corpus archivado (DOI):** https://doi.org/10.5281/zenodo.21229763
 
@@ -57,18 +57,23 @@ de invariantes; nunca reejecutando el código de la ingesta) → **50/50 correct
 
 ## Resultados (resumen)
 
-Efecto del encapsulado FAIR (test de McNemar pareado, DO vs FDO dentro de cada tarea y prompt):
+**Accuracy media** (fracción de tareas resueltas), DO → FDO: **global 23.0% → 36.3%**; por
+modelo, Qwen2.5-0.5B 7% → 35%, Gemma-2-2B 40% → 57%, Mistral-7B 22% → 17%.
 
-| Modelo | FDO&gt;DO | DO&gt;FDO | p |
+Efecto del encapsulado FAIR (test de McNemar pareado **unilateral**, DO vs FDO dentro de cada
+tarea y prompt; hipótesis H1: FDO ≥ DO):
+
+| Modelo | FDO&gt;DO | DO&gt;FDO | p (unilateral) |
 |---|---:|---:|---|
-| Qwen2.5-0.5B | 31 | 3 | 7.7e-7 |
-| Gemma-2-2B | 27 | 10 | 0.008 |
-| Mistral-7B (4-bit) | 11 | 16 | 0.442 |
-| **Global** | **69** | **29** | **6.6e-5** |
+| Qwen2.5-0.5B | 31 | 3 | 3.8e-7 |
+| Gemma-2-2B | 27 | 10 | 0.004 |
+| Mistral-7B (4-bit) | 11 | 16 | 0.876 |
+| **Global** | **69** | **29** | **3.3e-5** |
 
-El FDO mejora de forma significativa la generación de código, sobre todo en los modelos más
-pequeños; Mistral-7B es la excepción (con el prompt mínimo tiende a reproducir la metadata como
-código y trunca). Detalle en `tablas/` y `figuras/`.
+El FDO mejora de forma estadísticamente significativa la generación de código (p &lt; 0.05),
+sobre todo en los modelos más pequeños; Mistral-7B es la excepción (no mejora con FDO: con el
+prompt mínimo tiende a reproducir la metadata como código y trunca). Detalle en `tablas/` y
+`figuras/`.
 
 ## Reproducir
 
